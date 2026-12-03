@@ -2,6 +2,7 @@
 const pathname = Astro.url.pathname;
 const isBambu = pathname.startsWith('/bambu-lab');
 const isFalcon = pathname.startsWith('/falcon-2-pro');
+const isChecklist = pathname.startsWith('/checklist');
 ---
 
 <header class="site-header">
@@ -15,16 +16,32 @@ const isFalcon = pathname.startsWith('/falcon-2-pro');
       <span>Инструкции</span>
     </a>
 
-    <nav class="header-nav" aria-label="Разделы устройств">
+    <nav class="header-nav" aria-label="Разделы сайта">
       <a href="/bambu-lab/" class="header-nav__link" aria-current={isBambu ? 'page' : undefined}>
         Bambu Lab
       </a>
       <a href="/falcon-2-pro/" class="header-nav__link" aria-current={isFalcon ? 'page' : undefined}>
         Falcon 2 Pro
       </a>
+      <a href="/checklist/" class="header-nav__link" aria-current={isChecklist ? 'page' : undefined}>
+        Что снять
+      </a>
     </nav>
 
     <div class="header-actions">
+      <a
+        href="/checklist/"
+        class="icon-btn mobile-checklist-link"
+        aria-label="Чеклист: что снять"
+        aria-current={isChecklist ? 'page' : undefined}
+        title="Чеклист «Что снять»"
+      >
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+          <circle cx="12" cy="13" r="3" />
+        </svg>
+      </a>
+
       <button
         type="button"
         id="theme-toggle"
@@ -53,6 +70,11 @@ const isFalcon = pathname.startsWith('/falcon-2-pro');
   }
   :global([data-theme='dark']) .icon-moon {
     display: none;
+  }
+  @media (min-width: 640px) {
+    .mobile-checklist-link {
+      display: none;
+    }
   }
 </style>
 

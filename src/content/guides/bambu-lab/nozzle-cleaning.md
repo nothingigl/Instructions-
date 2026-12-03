@@ -1,6 +1,7 @@
 ---
 title: Чистка сопла
 device: bambu-lab
+category: Обслуживание
 level: Средний
 duration: 20 мин
 order: 4

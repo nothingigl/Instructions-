@@ -20,6 +20,7 @@ const searchItems: SearchItem[] = allGuides.map((guide) => {
     url: getGuideUrl(guide),
     deviceName: device.name,
     deviceSlug: device.slug,
+    category: guide.data.category,
     level: guide.data.level,
     duration: guide.data.duration,
     summary: guide.data.summary,
@@ -29,6 +30,7 @@ const searchItems: SearchItem[] = allGuides.map((guide) => {
       device.name,
       device.subtitle,
       device.software,
+      guide.data.category,
       guide.data.level,
       guide.data.tags.join(' '),
       stepsText,
@@ -49,12 +51,12 @@ function pluralGuides(n: number): string {
 }
 ---
 
-<BaseLayout title="Инструкции мастерской — Bambu Lab и Falcon 2 Pro">
+<BaseLayout title="Фото-инструкции мастерской — Bambu Lab и Falcon 2 Pro">
   <div class="container">
     <section class="hero">
-      <h1 class="hero__title">Пошаговые инструкции мастерской</h1>
+      <h1 class="hero__title">Фото-инструкции мастерской</h1>
       <p class="hero__subtitle">
-        Один шаг — одно действие — одно реальное фото. Выберите станок или найдите нужную операцию.
+        Один шаг — одно действие — одно фото. Выберите станок или найдите нужную операцию.
       </p>
       <SearchBar items={searchItems} />
     </section>
@@ -108,6 +110,7 @@ function pluralGuides(n: number): string {
             <a href={getGuideUrl(guide)} class:list={['guide-card', device.accentClass]}>
               <div class="guide-card__meta">
                 <span class="badge badge--device">{device.name}</span>
+                <span class="badge badge--neutral">{guide.data.category}</span>
                 <span class="badge badge--beginner">{guide.data.level}</span>
                 <span class="badge badge--neutral">{guide.data.duration}</span>
               </div>

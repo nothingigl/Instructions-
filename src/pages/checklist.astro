@@ -1,0 +1,267 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DEVICE_LIST } from '../data/devices';
+import { getGuideSlug, getGuideUrl, resolvePhoto, sortGuides } from '../utils/guides';
+
+const allGuides = sortGuides(await getCollection('guides'));
+
+const grouped = DEVICE_LIST.map((device) => {
+  const guides = allGuides
+    .filter((g) => g.data.device === device.slug)
+    .map((guide) => {
+      const slug = getGuideSlug(guide);
+      const url = getGuideUrl(guide);
+      const steps = guide.data.steps.map((step, idx) => ({
+        id: `${device.slug}/${slug}/${idx + 1}`,
+        number: idx + 1,
+        title: step.title,
+        photoPrompt: step.photoPrompt,
+        photoPath: step.photo,
+        fileName: step.photo.split('/').pop() || `step-${String(idx + 1).padStart(2, '0')}.jpg`,
+        hasPhoto: resolvePhoto(step.photo) !== null,
+        variant: step.variant,
+        models: step.models,
+      }));
+      return {
+        title: guide.data.title,
+        category: guide.data.category,
+        slug,
+        url,
+        steps,
+      };
+    });
+
+  return {
+    device,
+    guides,
+  };
+});
+
+const totalFrames = grouped.reduce(
+  (acc, group) => acc + group.guides.reduce((sum, g) => sum + g.steps.length, 0),
+  0
+);
+---
+
+<BaseLayout
+  title="Что снять — чеклист фотосъёмки"
+  description="Полный чеклист кадров для всех инструкций Bambu Lab и Falcon 2 Pro с сохранением отметок."
+>
+  <div class="container container--guide">
+    <nav class="breadcrumbs" aria-label="Навигация">
+      <a href="/">Главная</a>
+      <span aria-hidden="true">/</span>
+      <span>Что снять</span>
+    </nav>
+
+    <header class="section-head">
+      <h1 class="section-head__title">Чеклист «Что снять»</h1>
+      <p class="section-head__desc">
+        Отмечайте отснятые кадры по порядку — прогресс сохраняется локально в браузере. Снимайте горизонтально в формате 4:3.
+      </p>
+    </header>
+
+    <section class="checklist-summary" aria-label="Общий прогресс съёмки">
+      <div class="checklist-summary__top">
+        <strong id="checklist-progress-label">Снято 0 из {totalFrames} кадров</strong>
+        <button type="button" id="checklist-reset-btn" class="btn btn--secondary btn--sm">
+          Сбросить отметки
+        </button>
+      </div>
+      <div class="steps-progress-bar" aria-hidden="true" style="margin-bottom: 12px;">
+        <div id="checklist-progress-fill" class="steps-progress-bar__fill" style="width: 0%" />
+      </div>
+      <div class="filter-bar" style="margin-bottom: 0;" role="group" aria-label="Фильтр кадров">
+        <button type="button" class="filter-chip is-active" data-cl-filter="all">
+          Все ({totalFrames})
+        </button>
+        <button type="button" class="filter-chip" data-cl-filter="todo">
+          Осталось снять
+        </button>
+        <button type="button" class="filter-chip" data-cl-filter="done">
+          Отмеченные
+        </button>
+      </div>
+    </section>
+
+    <div class="checklist-groups">
+      {grouped.map(({ device, guides }) => (
+        <section class:list={['checklist-device', device.accentClass]} aria-label={device.name}>
+          <h2 class="checklist-device__title">{device.name} — {device.subtitle}</h2>
+
+          {guides.map((guide) => (
+            <div class="checklist-guide" data-cl-guide>
+              <div class="checklist-guide__head">
+                <div>
+                  <a href={guide.url} class="checklist-guide__title">{guide.title}</a>
+                  <span class="badge badge--neutral" style="margin-left: 8px;">{guide.category}</span>
+                </div>
+                <span class="checklist-guide__count" data-cl-guide-count>
+                  0 / {guide.steps.length}
+                </span>
+              </div>
+
+              <div class="checklist-items">
+                {guide.steps.map((step) => (
+                  <label
+                    class="checklist-item"
+                    data-cl-item
+                    data-cl-id={step.id}
+                    data-path={`/public${step.photoPath}`}
+                  >
+                    <input
+                      type="checkbox"
+                      class="checklist-item__checkbox"
+                      data-cl-checkbox={step.id}
+                      checked={step.hasPhoto}
+                    />
+                    <div class="checklist-item__content">
+                      <div class="checklist-item__top">
+                        <span class="checklist-item__step">
+                          Кадр {step.number} · {step.title}
+                        </span>
+                        <span class="checklist-item__file">{step.fileName}</span>
+                      </div>
+                      <p class="checklist-item__prompt">Нужно снять: {step.photoPrompt}</p>
+                      {(step.variant || (step.models && step.models.length > 0)) && (
+                        <div class="checklist-item__tags">
+                          {step.variant && (
+                            <span class="badge badge--neutral">
+                              {step.variant === 'external' ? 'Внешняя катушка' : 'AMS'}
+                            </span>
+                          )}
+                          {step.models && step.models.length > 0 && (
+                            <span class="badge badge--neutral">
+                              {step.models.join(' / ')}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var STORAGE_KEY = 'workshop-checklist-v1';
+    var checkboxes = Array.prototype.slice.call(document.querySelectorAll('[data-cl-checkbox]'));
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-cl-item]'));
+    var guideBlocks = Array.prototype.slice.call(document.querySelectorAll('[data-cl-guide]'));
+    var filterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-cl-filter]'));
+    var progressLabel = document.getElementById('checklist-progress-label');
+    var progressFill = document.getElementById('checklist-progress-fill');
+    var resetBtn = document.getElementById('checklist-reset-btn');
+
+    if (!checkboxes.length) return;
+
+    var saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+    } catch (e) {
+      saved = {};
+    }
+
+    var activeFilter = 'all';
+
+    checkboxes.forEach(function (cb) {
+      var id = cb.getAttribute('data-cl-checkbox');
+      if (id && Object.prototype.hasOwnProperty.call(saved, id)) {
+        cb.checked = Boolean(saved[id]);
+      }
+    });
+
+    function saveState() {
+      var state = {};
+      checkboxes.forEach(function (cb) {
+        var id = cb.getAttribute('data-cl-checkbox');
+        if (id && cb.checked) {
+          state[id] = true;
+        }
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function applyFilterAndCounts() {
+      var total = checkboxes.length;
+      var done = 0;
+
+      items.forEach(function (row) {
+        var cb = row.querySelector('[data-cl-checkbox]');
+        var isChecked = cb ? cb.checked : false;
+        if (isChecked) done += 1;
+        row.classList.toggle('is-checked', isChecked);
+
+        var show =
+          activeFilter === 'all' ||
+          (activeFilter === 'done' && isChecked) ||
+          (activeFilter === 'todo' && !isChecked);
+        row.style.display = show ? '' : 'none';
+      });
+
+      guideBlocks.forEach(function (block) {
+        var cbs = Array.prototype.slice.call(block.querySelectorAll('[data-cl-checkbox]'));
+        var blockDone = cbs.filter(function (c) {
+          return c.checked;
+        }).length;
+        var countEl = block.querySelector('[data-cl-guide-count]');
+        if (countEl) {
+          countEl.textContent = blockDone + ' / ' + cbs.length;
+        }
+
+        var visibleRows = Array.prototype.slice
+          .call(block.querySelectorAll('[data-cl-item]'))
+          .filter(function (r) {
+            return r.style.display !== 'none';
+          });
+        block.style.display = visibleRows.length > 0 ? '' : 'none';
+      });
+
+      if (progressLabel) {
+        progressLabel.textContent = 'Снято ' + done + ' из ' + total + ' кадров';
+      }
+      if (progressFill) {
+        progressFill.style.width = Math.round((done / total) * 100) + '%';
+      }
+    }
+
+    checkboxes.forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        saveState();
+        applyFilterAndCounts();
+      });
+    });
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeFilter = btn.getAttribute('data-cl-filter') || 'all';
+        filterBtns.forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+        applyFilterAndCounts();
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        checkboxes.forEach(function (cb) {
+          cb.checked = false;
+        });
+        saveState();
+        applyFilterAndCounts();
+      });
+    }
+
+    applyFilterAndCounts();
+  })();
+</script>

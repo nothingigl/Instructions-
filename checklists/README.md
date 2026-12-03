@@ -5,7 +5,7 @@
 ## Bambu Lab (3D-принтеры)
 
 - [Первая печать](./bambu-lab/first-print.md) — 8 кадров → `public/photos/bambu-lab/first-print/`
-- [Замена филамента](./bambu-lab/filament-change.md) — 6 кадров → `public/photos/bambu-lab/filament-change/`
+- [Замена филамента](./bambu-lab/filament-change.md) — 16 кадров → `public/photos/bambu-lab/filament-change/`
 - [Калибровка принтера](./bambu-lab/calibration.md) — 7 кадров → `public/photos/bambu-lab/calibration/`
 - [Чистка сопла](./bambu-lab/nozzle-cleaning.md) — 7 кадров → `public/photos/bambu-lab/nozzle-cleaning/`
 

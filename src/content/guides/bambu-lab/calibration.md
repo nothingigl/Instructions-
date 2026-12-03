@@ -1,6 +1,7 @@
 ---
 title: Калибровка принтера
 device: bambu-lab
+category: Обслуживание
 level: Средний
 duration: 25 мин
 order: 3

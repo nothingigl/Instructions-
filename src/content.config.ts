@@ -41,6 +41,8 @@ const stepSchema = z.object({
   text: z.string(),
   photo: z.string(),
   photoPrompt: z.string(),
+  variant: z.string().optional(),
+  models: z.array(z.string()).optional(),
   annotations: z.array(annotationSchema).optional().default([]),
 });
 
@@ -49,11 +51,21 @@ const guides = defineCollection({
   schema: z.object({
     title: z.string(),
     device: z.enum(['bambu-lab', 'falcon-2-pro']),
+    category: z.enum(['Печать', 'Обслуживание', 'Лазер']),
     level: z.enum(['Новичок', 'Средний']),
     duration: z.string(),
     order: z.number().default(10),
     summary: z.string(),
     tags: z.array(z.string()).default([]),
+    models: z.array(z.string()).optional(),
+    variants: z
+      .array(
+        z.object({
+          id: z.string(),
+          label: z.string(),
+        })
+      )
+      .optional(),
     requirements: z.object({
       tools: z.array(z.string()).default([]),
       materials: z.array(z.string()).default([]),

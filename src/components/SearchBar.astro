@@ -4,6 +4,7 @@ export interface SearchItem {
   url: string;
   deviceName: string;
   deviceSlug: string;
+  category: string;
   level: string;
   duration: string;
   summary: string;
@@ -69,13 +70,28 @@ const {
     var clearBtn = document.getElementById('guide-search-clear');
     var resultsEl = document.getElementById('guide-search-results');
     var dataEl = document.getElementById('guide-search-data');
-    if (!input || !resultsEl || !dataEl) return;
+    if (!input || !resultsEl) return;
 
     var items = [];
-    try {
-      items = JSON.parse(dataEl.textContent || '[]');
-    } catch (e) {
-      items = [];
+    if (dataEl) {
+      try {
+        items = JSON.parse(dataEl.textContent || '[]');
+      } catch (e) {
+        items = [];
+      }
+    }
+
+    if (typeof fetch === 'function') {
+      fetch('/search-index.json')
+        .then(function (res) {
+          return res.ok ? res.json() : null;
+        })
+        .then(function (data) {
+          if (Array.isArray(data) && data.length > 0) {
+            items = data;
+          }
+        })
+        .catch(function () {});
     }
 
     function escapeHtml(str) {
@@ -127,6 +143,8 @@ const {
             '</span>' +
             '<span class="search-results__meta">' +
             escapeHtml(item.deviceName) +
+            ' · ' +
+            escapeHtml(item.category) +
             ' · ' +
             escapeHtml(item.level) +
             ' · ' +

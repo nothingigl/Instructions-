@@ -18,7 +18,7 @@ const guides = allGuides.filter((g) => g.data.device === deviceSlug);
 ---
 
 <BaseLayout
-  title={`${device.name} — инструкции мастерской`}
+  title={`${device.name} — фото-инструкции мастерской`}
   description={device.description}
   accentClass={device.accentClass}
 >
@@ -57,6 +57,7 @@ const guides = allGuides.filter((g) => g.data.device === deviceSlug);
           data-guide-level={guide.data.level}
         >
           <div class="guide-card__meta">
+            <span class="badge badge--device">{guide.data.category}</span>
             <span
               class:list={[
                 'badge',

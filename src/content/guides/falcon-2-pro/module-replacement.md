@@ -1,6 +1,7 @@
 ---
 title: Смена лазерного модуля
 device: falcon-2-pro
+category: Лазер
 level: Средний
 duration: 15 мин
 order: 5

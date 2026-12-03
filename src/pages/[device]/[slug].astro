@@ -3,8 +3,9 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StepCard from '../../components/StepCard.astro';
 import Lightbox from '../../components/Lightbox.astro';
+import LaserSafety from '../../components/LaserSafety.astro';
 import { DEVICES } from '../../data/devices';
-import { getGuideSlug } from '../../utils/guides';
+import { getGuideSlug, resolvePhoto } from '../../utils/guides';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -21,6 +22,9 @@ const { guide } = Astro.props;
 const { data } = guide;
 const device = DEVICES[data.device];
 const totalSteps = data.steps.length;
+const readyPhotosCount = data.steps.filter((s) => resolvePhoto(s.photo) !== null).length;
+const hasModels = Array.isArray(data.models) && data.models.length > 0;
+const hasVariants = Array.isArray(data.variants) && data.variants.length > 0;
 ---
 
 <BaseLayout
@@ -41,6 +45,7 @@ const totalSteps = data.steps.length;
       <div class="guide-header__top">
         <div class="guide-header__badges">
           <span class="badge badge--device">{device.name}</span>
+          <span class="badge badge--neutral">{data.category}</span>
           <span
             class:list={[
               'badge',
@@ -50,7 +55,6 @@ const totalSteps = data.steps.length;
             {data.level}
           </span>
           <span class="badge badge--neutral">{data.duration}</span>
-          <span class="badge badge--neutral">Шагов: {totalSteps}</span>
         </div>
 
         <button
@@ -70,7 +74,58 @@ const totalSteps = data.steps.length;
 
       <h1 class="guide-header__title">{data.title}</h1>
       <p class="guide-header__summary">{data.summary}</p>
+
+      {readyPhotosCount < totalSteps && (
+        <div id="photo-status-banner" class="photo-status-banner" role="status">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+            <circle cx="12" cy="13" r="3" />
+          </svg>
+          <span id="photo-status-text">Фото в процессе: {readyPhotosCount} из {totalSteps} шагов</span>
+        </div>
+      )}
     </header>
+
+    {(hasModels || hasVariants) && (
+      <section class="guide-selectors no-print" aria-label="Выбор модели и варианта">
+        {hasModels && (
+          <div class="selector-group">
+            <span class="selector-group__label">Модель принтера:</span>
+            <div class="selector-pills" role="group" aria-label="Выбор модели">
+              {data.models!.map((model, idx) => (
+                <button
+                  type="button"
+                  class:list={['filter-chip', { 'is-active': idx === 0 }]}
+                  data-model-btn={model}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                >
+                  {model}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {hasVariants && (
+          <div class="selector-group">
+            <span class="selector-group__label">Способ подачи:</span>
+            <div class="variant-tabs" role="tablist" aria-label="Вариант инструкции">
+              {data.variants!.map((variant, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  class:list={['variant-tab', { 'is-active': idx === 0 }]}
+                  data-variant-btn={variant.id}
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                >
+                  {variant.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+    )}
 
     <section class="info-grid" aria-label="Подготовка и безопасность">
       <div class="info-box">
@@ -100,6 +155,8 @@ const totalSteps = data.steps.length;
         </div>
       </div>
 
+      {data.device === 'falcon-2-pro' && <LaserSafety />}
+
       {data.safety.length > 0 && (
         <div class="safety-box" role="note" aria-label="Предупреждения по безопасности">
           <h2 class="info-box__title">
@@ -107,7 +164,7 @@ const totalSteps = data.steps.length;
               <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
               <path d="M12 9v4M12 17h.01" />
             </svg>
-            Безопасность
+            {data.device === 'falcon-2-pro' ? 'Дополнительно по операции' : 'Безопасность'}
           </h2>
           <ul class="clean-list">
             {data.safety.map((rule) => <li>{rule}</li>)}
@@ -134,7 +191,7 @@ const totalSteps = data.steps.length;
         />
       </div>
 
-      <div class="step-anchors" role="navigation" aria-label="Якоря по шагам">
+      <div id="step-anchors" class="step-anchors" role="navigation" aria-label="Якоря по шагам">
         {data.steps.map((step, idx) => (
           <a
             href={`#step-${idx + 1}`}
@@ -163,6 +220,8 @@ const totalSteps = data.steps.length;
           text={step.text}
           photo={step.photo}
           photoPrompt={step.photoPrompt}
+          variant={step.variant}
+          models={step.models}
           annotations={step.annotations}
           isCurrent={idx === 0}
         />
@@ -227,8 +286,8 @@ const totalSteps = data.steps.length;
 <script is:inline>
   (function () {
     var list = document.getElementById('steps-list');
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.step-card'));
-    var anchors = Array.prototype.slice.call(document.querySelectorAll('[data-step-anchor]'));
+    var allCards = Array.prototype.slice.call(document.querySelectorAll('.step-card'));
+    var anchorsWrap = document.getElementById('step-anchors');
     var prevBtn = document.getElementById('btn-prev-step');
     var nextBtn = document.getElementById('btn-next-step');
     var labelEl = document.getElementById('steps-progress-label');
@@ -236,6 +295,11 @@ const totalSteps = data.steps.length;
     var modeBtn = document.getElementById('toggle-view-mode');
     var navBar = document.getElementById('step-nav-bar');
     var printBtn = document.getElementById('print-guide-btn');
+    var photoStatusBanner = document.getElementById('photo-status-banner');
+    var photoStatusText = document.getElementById('photo-status-text');
+
+    var modelBtns = Array.prototype.slice.call(document.querySelectorAll('[data-model-btn]'));
+    var variantBtns = Array.prototype.slice.call(document.querySelectorAll('[data-variant-btn]'));
 
     if (printBtn) {
       printBtn.addEventListener('click', function () {
@@ -243,24 +307,111 @@ const totalSteps = data.steps.length;
       });
     }
 
-    if (!list || cards.length === 0) return;
+    if (!list || allCards.length === 0) return;
 
-    var total = cards.length;
+    var activeModel = modelBtns.length ? modelBtns[0].getAttribute('data-model-btn') : '';
+    var activeVariant = variantBtns.length ? variantBtns[0].getAttribute('data-variant-btn') : '';
+    var activeCards = [];
     var current = 0;
     var viewMode = 'single';
+
+    function matchesFilters(card) {
+      var cardVariant = card.getAttribute('data-step-variant') || '';
+      var cardModelsRaw = card.getAttribute('data-step-models') || '';
+
+      if (activeVariant && cardVariant && cardVariant !== activeVariant) {
+        return false;
+      }
+      if (activeModel && cardModelsRaw) {
+        var allowed = cardModelsRaw.split(',').map(function (s) {
+          return s.trim();
+        });
+        if (allowed.indexOf(activeModel) === -1) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function rebuildActiveSteps(resetStep) {
+      activeCards = [];
+      allCards.forEach(function (card) {
+        var visible = matchesFilters(card);
+        card.classList.toggle('is-filtered-out', !visible);
+        if (visible) {
+          activeCards.push(card);
+        }
+      });
+
+      var total = activeCards.length;
+      var readyCount = 0;
+
+      activeCards.forEach(function (card, idx) {
+        var num = idx + 1;
+        card.id = 'step-' + num;
+        var numBadge = card.querySelector('[data-step-num-label]');
+        if (numBadge) numBadge.textContent = 'Шаг ' + num;
+        if (card.getAttribute('data-has-photo') === 'true') {
+          readyCount += 1;
+        }
+      });
+
+      if (photoStatusBanner && photoStatusText) {
+        if (readyCount < total) {
+          photoStatusBanner.style.display = '';
+          photoStatusText.textContent = 'Фото в процессе: ' + readyCount + ' из ' + total + ' шагов';
+        } else {
+          photoStatusBanner.style.display = 'none';
+        }
+      }
+
+      if (anchorsWrap) {
+        anchorsWrap.innerHTML = '';
+        activeCards.forEach(function (card, idx) {
+          var a = document.createElement('a');
+          a.href = '#step-' + (idx + 1);
+          a.className = 'step-anchor';
+          a.setAttribute('data-step-anchor', String(idx));
+          a.title = 'Шаг ' + (idx + 1) + ': ' + (card.getAttribute('data-step-title') || '');
+          a.textContent = String(idx + 1);
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            goTo(idx, true, viewMode === 'all');
+          });
+          anchorsWrap.appendChild(a);
+        });
+      }
+
+      if (resetStep || current >= total) {
+        current = 0;
+      }
+
+      updateUI(false);
+    }
 
     function parseHash() {
       var m = window.location.hash.match(/^#step-(\d+)$/);
       if (!m) return null;
       var idx = parseInt(m[1], 10) - 1;
-      if (idx >= 0 && idx < total) return idx;
+      if (idx >= 0 && idx < activeCards.length) return idx;
       return null;
     }
 
     function updateUI(scrollIntoView) {
-      cards.forEach(function (card, idx) {
+      var total = activeCards.length;
+      if (total === 0) return;
+
+      allCards.forEach(function (card) {
+        card.classList.remove('is-current');
+      });
+
+      activeCards.forEach(function (card, idx) {
         card.classList.toggle('is-current', idx === current);
       });
+
+      var anchors = anchorsWrap
+        ? Array.prototype.slice.call(anchorsWrap.querySelectorAll('[data-step-anchor]'))
+        : [];
 
       anchors.forEach(function (a, idx) {
         a.classList.toggle('is-active', idx === current);
@@ -290,7 +441,7 @@ const totalSteps = data.steps.length;
       }
 
       if (scrollIntoView) {
-        var target = cards[current];
+        var target = activeCards[current];
         if (target) {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -298,18 +449,35 @@ const totalSteps = data.steps.length;
     }
 
     function goTo(index, updateHash, scroll) {
-      current = Math.max(0, Math.min(total - 1, index));
+      if (activeCards.length === 0) return;
+      current = Math.max(0, Math.min(activeCards.length - 1, index));
       if (updateHash && history.replaceState) {
         history.replaceState(null, '', '#step-' + (current + 1));
       }
       updateUI(scroll);
     }
 
-    anchors.forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        var idx = parseInt(a.getAttribute('data-step-anchor') || '0', 10);
-        goTo(idx, true, viewMode === 'all');
+    modelBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeModel = btn.getAttribute('data-model-btn') || '';
+        modelBtns.forEach(function (b) {
+          var isAct = b === btn;
+          b.classList.toggle('is-active', isAct);
+          b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+        });
+        rebuildActiveSteps(true);
+      });
+    });
+
+    variantBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeVariant = btn.getAttribute('data-variant-btn') || '';
+        variantBtns.forEach(function (b) {
+          var isAct = b === btn;
+          b.classList.toggle('is-active', isAct);
+          b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+        rebuildActiveSteps(true);
       });
     });
 
@@ -321,7 +489,7 @@ const totalSteps = data.steps.length;
 
     if (nextBtn) {
       nextBtn.addEventListener('click', function () {
-        if (current < total - 1) goTo(current + 1, true, true);
+        if (current < activeCards.length - 1) goTo(current + 1, true, true);
       });
     }
 
@@ -347,14 +515,17 @@ const totalSteps = data.steps.length;
       var lightbox = document.getElementById('photo-lightbox');
       if (lightbox && lightbox.classList.contains('is-open')) return;
       if (viewMode !== 'single') return;
-      if (e.key === 'ArrowRight' && current < total - 1) {
+      if (e.key === 'ArrowRight' && current < activeCards.length - 1) {
         goTo(current + 1, true, false);
       } else if (e.key === 'ArrowLeft' && current > 0) {
         goTo(current - 1, true, false);
       }
     });
 
+    rebuildActiveSteps(false);
     var initialIdx = parseHash();
-    goTo(initialIdx !== null ? initialIdx : 0, false, false);
+    if (initialIdx !== null) {
+      goTo(initialIdx, false, false);
+    }
   })();
 </script>
