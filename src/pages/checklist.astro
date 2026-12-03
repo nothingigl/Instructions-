@@ -48,26 +48,29 @@ const totalFrames = grouped.reduce(
   title="Что снять — чеклист фотосъёмки"
   description="Полный чеклист кадров для всех инструкций Bambu Lab и Falcon 2 Pro с сохранением отметок."
 >
-  <div class="container">
+  <div class="container container--guide">
     <nav class="breadcrumbs" aria-label="Навигация">
       <a href="/">Главная</a>
       <span aria-hidden="true">/</span>
       <span>Что снять</span>
     </nav>
 
-    <header class="hero" style="margin-bottom: 24px;">
-      <h1 class="page-title">Что снять</h1>
+    <header class="hero" style="margin-bottom: 20px;">
+      <h1 class="page-title">Чеклист «Что снять»</h1>
       <p class="page-subtitle" style="margin-bottom: 0;">
-        Отмечайте отснятые кадры по порядку — прогресс сохраняется в браузере. Формат фото 4:3.
+        Отмечайте отснятые кадры по порядку — прогресс сохраняется в браузере. Формат 4:3.
       </p>
     </header>
 
     <section class="checklist-summary" aria-label="Прогресс съёмки">
       <div class="checklist-summary__top">
-        <span id="checklist-progress-label">Снято 0 из {totalFrames} кадров</span>
-        <button type="button" id="checklist-reset-btn" class="text-action">
+        <strong id="checklist-progress-label">Снято 0 из {totalFrames} кадров</strong>
+        <button type="button" id="checklist-reset-btn" class="btn btn--sm">
           Сбросить отметки
         </button>
+      </div>
+      <div class="steps-progress-bar" aria-hidden="true" style="margin-bottom: 12px;">
+        <div id="checklist-progress-fill" class="steps-progress-bar__fill" style="width: 0%" />
       </div>
       <div class="filter-bar" style="margin-bottom: 0;" role="group" aria-label="Фильтр кадров">
         <button type="button" class="filter-chip is-active" data-cl-filter="all">
@@ -84,8 +87,8 @@ const totalFrames = grouped.reduce(
 
     <div class="checklist-groups">
       {grouped.map(({ device, guides }) => (
-        <section class="checklist-device" aria-label={device.name}>
-          <h2 class="checklist-device__title">{device.name}</h2>
+        <section class:list={['checklist-device', device.accentClass]} aria-label={device.name}>
+          <h2 class="checklist-device__title">{device.name} — {device.subtitle}</h2>
 
           {guides.map((guide) => (
             <div class="checklist-guide" data-cl-guide>
@@ -141,6 +144,7 @@ const totalFrames = grouped.reduce(
     var guideBlocks = Array.prototype.slice.call(document.querySelectorAll('[data-cl-guide]'));
     var filterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-cl-filter]'));
     var progressLabel = document.getElementById('checklist-progress-label');
+    var progressFill = document.getElementById('checklist-progress-fill');
     var resetBtn = document.getElementById('checklist-reset-btn');
 
     if (!checkboxes.length) return;
@@ -211,6 +215,9 @@ const totalFrames = grouped.reduce(
 
       if (progressLabel) {
         progressLabel.textContent = 'Снято ' + done + ' из ' + total + ' кадров';
+      }
+      if (progressFill) {
+        progressFill.style.width = Math.round((done / total) * 100) + '%';
       }
     }
 

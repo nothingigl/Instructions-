@@ -5,11 +5,13 @@ import Header from '../components/Header.astro';
 interface Props {
   title: string;
   description?: string;
+  bodyClass?: string;
 }
 
 const {
   title,
   description = 'Фото-инструкции мастерской для 3D-принтеров Bambu Lab и лазерного станка Falcon 2 Pro.',
+  bodyClass = '',
 } = Astro.props;
 ---
 
@@ -19,7 +21,7 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#111111" />
+    <meta name="theme-color" content="#141415" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>{title}</title>
@@ -41,7 +43,7 @@ const {
       })();
     </script>
   </head>
-  <body>
+  <body class={bodyClass}>
     <Header />
     <main class="main-content">
       <slot />

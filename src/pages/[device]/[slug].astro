@@ -30,8 +30,9 @@ const hasVariants = Array.isArray(data.variants) && data.variants.length > 0;
 <BaseLayout
   title={`${data.title} — ${device.name}`}
   description={data.summary}
+  bodyClass={`${device.accentClass} has-fixed-nav`}
 >
-  <div class="container">
+  <div class="container container--guide">
     <nav class="breadcrumbs" aria-label="Навигация">
       <a href="/">Главная</a>
       <span aria-hidden="true">/</span>
@@ -41,11 +42,17 @@ const hasVariants = Array.isArray(data.variants) && data.variants.length > 0;
     </nav>
 
     <header class="guide-header">
-      <div class="guide-meta-line">
-        <span>{device.name} · {data.category} · {data.level} · {data.duration}</span>
+      <div class="guide-header__top">
+        <div class="guide-card__pills">
+          <span class="pill pill--accent">{device.name}</span>
+          <span class="pill">{data.category}</span>
+          <span class="pill">{data.level}</span>
+          <span class="pill">{data.duration}</span>
+        </div>
+
         <button
           type="button"
-          class="text-action no-print"
+          class="btn btn--sm no-print"
           id="print-guide-btn"
           aria-label="Распечатать инструкцию"
         >
@@ -67,7 +74,7 @@ const hasVariants = Array.isArray(data.variants) && data.variants.length > 0;
       <section class="guide-selectors no-print" aria-label="Выбор модели и варианта">
         {hasModels && (
           <div class="selector-group">
-            <span class="selector-group__label">Модель:</span>
+            <span class="selector-group__label">Модель принтера</span>
             <div class="selector-pills" role="group" aria-label="Выбор модели">
               {data.models!.map((model, idx) => (
                 <button
@@ -85,7 +92,7 @@ const hasVariants = Array.isArray(data.variants) && data.variants.length > 0;
 
         {hasVariants && (
           <div class="selector-group">
-            <span class="selector-group__label">Подача:</span>
+            <span class="selector-group__label">Способ подачи</span>
             <div class="variant-tabs" role="tablist" aria-label="Вариант инструкции">
               {data.variants!.map((variant, idx) => (
                 <button
@@ -104,62 +111,67 @@ const hasVariants = Array.isArray(data.variants) && data.variants.length > 0;
       </section>
     )}
 
-    <section class="section-block" style="margin-top: 28px;" aria-label="Что понадобится">
-      <h2 class="section-heading">Что понадобится</h2>
-      <div class="req-columns">
-        {data.requirements.tools.length > 0 && (
-          <div>
-            <p class="req-group__label">Инструменты</p>
-            <ul class="clean-list">
-              {data.requirements.tools.map((item) => <li>{item}</li>)}
-            </ul>
-          </div>
-        )}
-        {data.requirements.materials.length > 0 && (
-          <div>
-            <p class="req-group__label">Материалы</p>
-            <ul class="clean-list">
-              {data.requirements.materials.map((item) => <li>{item}</li>)}
-            </ul>
-          </div>
-        )}
+    <section class="info-stack" aria-label="Подготовка и безопасность">
+      <div class="info-card">
+        <h2 class="info-card__title">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+          </svg>
+          Что понадобится
+        </h2>
+        <div class="req-columns">
+          {data.requirements.tools.length > 0 && (
+            <div>
+              <p class="req-group__label">Инструменты</p>
+              <ul class="clean-list">
+                {data.requirements.tools.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          )}
+          {data.requirements.materials.length > 0 && (
+            <div>
+              <p class="req-group__label">Материалы</p>
+              <ul class="clean-list">
+                {data.requirements.materials.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          )}
+        </div>
       </div>
+
+      {data.device === 'falcon-2-pro' && <LaserSafety />}
+
+      {data.safety.length > 0 && (
+        <div class="safety-card" role="note" aria-label="Безопасность">
+          <h2 class="info-card__title">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+              <path d="M12 9v4M12 17h.01" />
+            </svg>
+            {data.device === 'falcon-2-pro' ? 'Дополнительно по операции' : 'Безопасность'}
+          </h2>
+          <ul class="clean-list">
+            {data.safety.map((rule) => <li>{rule}</li>)}
+          </ul>
+        </div>
+      )}
     </section>
 
-    {data.device === 'falcon-2-pro' && <LaserSafety />}
-
-    {data.safety.length > 0 && (
-      <div class="safety-block" role="note" aria-label="Безопасность">
-        <h2 class="safety-block__title">
-          {data.device === 'falcon-2-pro' ? 'Дополнительно по операции' : 'Безопасность'}
-        </h2>
-        <ul class="clean-list">
-          {data.safety.map((rule) => <li>{rule}</li>)}
-        </ul>
-      </div>
-    )}
-
-    <div class="steps-toolbar" aria-label="Навигация по шагам">
-      <div class="steps-toolbar__row">
+    <div class="steps-progress-sticky" aria-label="Прогресс по шагам">
+      <div class="steps-progress-sticky__row">
         <span id="steps-progress-label" class="steps-progress-label">
           Шаг 1 из {totalSteps}
         </span>
-        <button type="button" id="toggle-view-mode" class="text-action">
+        <button type="button" id="toggle-view-mode" class="btn btn--sm">
           Показать все шаги
         </button>
       </div>
-
-      <div id="step-anchors" class="step-anchors" role="navigation" aria-label="Якоря по шагам">
-        {data.steps.map((step, idx) => (
-          <a
-            href={`#step-${idx + 1}`}
-            class:list={['step-anchor', { 'is-active': idx === 0 }]}
-            data-step-anchor={idx}
-            title={`Шаг ${idx + 1}: ${step.title}`}
-          >
-            {idx + 1}
-          </a>
-        ))}
+      <div class="steps-progress-bar" aria-hidden="true">
+        <div
+          id="steps-progress-fill"
+          class="steps-progress-bar__fill"
+          style={`width: ${Math.round((1 / totalSteps) * 100)}%`}
+        />
       </div>
     </div>
 
@@ -186,42 +198,60 @@ const hasVariants = Array.isArray(data.variants) && data.variants.length > 0;
       ))}
     </section>
 
+    <nav class="step-thumbs-wrap no-print" aria-label="Миниатюры шагов">
+      <div id="step-thumbs" class="step-thumbs"></div>
+    </nav>
+
     <div id="step-nav-bar" class="step-nav-bar no-print">
-      <button type="button" id="btn-prev-step" class="step-nav-btn step-nav-btn--prev" disabled>
+      <button type="button" id="btn-prev-step" class="btn" disabled>
         ← Назад
       </button>
-      <button type="button" id="btn-next-step" class="step-nav-btn step-nav-btn--next">
+      <button type="button" id="btn-next-step" class="btn btn--primary">
         Далее →
       </button>
     </div>
 
-    {data.commonMistakes.length > 0 && (
-      <section class="section-block" aria-label="Частые ошибки">
-        <h2 class="section-heading">Частые ошибки</h2>
-        <div class="qa-list">
-          {data.commonMistakes.map((item) => (
-            <div class="qa-item">
-              <div class="qa-item__q">{item.mistake}</div>
-              <div class="qa-item__a">{item.fix}</div>
-            </div>
-          ))}
+    <section class="after-steps" aria-label="Ошибки и помощь">
+      {data.commonMistakes.length > 0 && (
+        <div class="info-card">
+          <h2 class="info-card__title">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4M12 16h.01" />
+            </svg>
+            Частые ошибки
+          </h2>
+          <div class="qa-list">
+            {data.commonMistakes.map((item) => (
+              <div class="qa-item">
+                <div class="qa-item__q">{item.mistake}</div>
+                <div class="qa-item__a">{item.fix}</div>
+              </div>
+            ))}
+          </div>
         </div>
-      </section>
-    )}
+      )}
 
-    {data.troubleshooting.length > 0 && (
-      <section class="section-block" aria-label="Если не получилось">
-        <h2 class="section-heading">Если не получилось</h2>
-        <div class="qa-list">
-          {data.troubleshooting.map((item) => (
-            <div class="qa-item">
-              <div class="qa-item__q">{item.problem}</div>
-              <div class="qa-item__a">{item.solution}</div>
-            </div>
-          ))}
+      {data.troubleshooting.length > 0 && (
+        <div class="info-card">
+          <h2 class="info-card__title">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01" />
+            </svg>
+            Если не получилось
+          </h2>
+          <div class="qa-list">
+            {data.troubleshooting.map((item) => (
+              <div class="qa-item">
+                <div class="qa-item__q">{item.problem}</div>
+                <div class="qa-item__a">{item.solution}</div>
+              </div>
+            ))}
+          </div>
         </div>
-      </section>
-    )}
+      )}
+    </section>
   </div>
 
   <Lightbox />
@@ -231,10 +261,11 @@ const hasVariants = Array.isArray(data.variants) && data.variants.length > 0;
   (function () {
     var list = document.getElementById('steps-list');
     var allCards = Array.prototype.slice.call(document.querySelectorAll('.step-card'));
-    var anchorsWrap = document.getElementById('step-anchors');
+    var thumbsWrap = document.getElementById('step-thumbs');
     var prevBtn = document.getElementById('btn-prev-step');
     var nextBtn = document.getElementById('btn-next-step');
     var labelEl = document.getElementById('steps-progress-label');
+    var fillEl = document.getElementById('steps-progress-fill');
     var modeBtn = document.getElementById('toggle-view-mode');
     var navBar = document.getElementById('step-nav-bar');
     var printBtn = document.getElementById('print-guide-btn');
@@ -308,20 +339,39 @@ const hasVariants = Array.isArray(data.variants) && data.variants.length > 0;
         }
       }
 
-      if (anchorsWrap) {
-        anchorsWrap.innerHTML = '';
+      if (thumbsWrap) {
+        thumbsWrap.innerHTML = '';
         activeCards.forEach(function (card, idx) {
-          var a = document.createElement('a');
-          a.href = '#step-' + (idx + 1);
-          a.className = 'step-anchor';
-          a.setAttribute('data-step-anchor', String(idx));
-          a.title = 'Шаг ' + (idx + 1) + ': ' + (card.getAttribute('data-step-title') || '');
-          a.textContent = String(idx + 1);
-          a.addEventListener('click', function (e) {
-            e.preventDefault();
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'step-thumb';
+          btn.setAttribute('data-step-thumb', String(idx));
+          var title = card.getAttribute('data-step-title') || 'Шаг ' + (idx + 1);
+          btn.title = 'Шаг ' + (idx + 1) + ': ' + title;
+
+          var preview = document.createElement('span');
+          preview.className = 'step-thumb__preview';
+          var thumbSrc = card.getAttribute('data-thumb-src') || '';
+          if (thumbSrc) {
+            var img = document.createElement('img');
+            img.src = thumbSrc;
+            img.alt = '';
+            img.loading = 'lazy';
+            preview.appendChild(img);
+          } else {
+            preview.textContent = String(idx + 1);
+          }
+
+          var lbl = document.createElement('span');
+          lbl.className = 'step-thumb__label';
+          lbl.textContent = title;
+
+          btn.appendChild(preview);
+          btn.appendChild(lbl);
+          btn.addEventListener('click', function () {
             goTo(idx, true, viewMode === 'all');
           });
-          anchorsWrap.appendChild(a);
+          thumbsWrap.appendChild(btn);
         });
       }
 
@@ -352,21 +402,26 @@ const hasVariants = Array.isArray(data.variants) && data.variants.length > 0;
         card.classList.toggle('is-current', idx === current);
       });
 
-      var anchors = anchorsWrap
-        ? Array.prototype.slice.call(anchorsWrap.querySelectorAll('[data-step-anchor]'))
+      var thumbs = thumbsWrap
+        ? Array.prototype.slice.call(thumbsWrap.querySelectorAll('[data-step-thumb]'))
         : [];
 
-      anchors.forEach(function (a, idx) {
-        a.classList.toggle('is-active', idx === current);
-        if (idx === current) {
-          a.setAttribute('aria-current', 'step');
+      thumbs.forEach(function (t, idx) {
+        var isAct = idx === current;
+        t.classList.toggle('is-active', isAct);
+        if (isAct) {
+          t.setAttribute('aria-current', 'step');
         } else {
-          a.removeAttribute('aria-current');
+          t.removeAttribute('aria-current');
         }
       });
 
       if (labelEl) {
         labelEl.textContent = 'Шаг ' + (current + 1) + ' из ' + total;
+      }
+
+      if (fillEl) {
+        fillEl.style.width = Math.round(((current + 1) / total) * 100) + '%';
       }
 
       if (prevBtn) {

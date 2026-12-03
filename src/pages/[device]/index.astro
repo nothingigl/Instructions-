@@ -20,6 +20,7 @@ const guides = allGuides.filter((g) => g.data.device === deviceSlug);
 <BaseLayout
   title={`${device.name} — фото-инструкции мастерской`}
   description={device.description}
+  bodyClass={device.accentClass}
 >
   <div class="container">
     <nav class="breadcrumbs" aria-label="Навигация">
@@ -28,9 +29,12 @@ const guides = allGuides.filter((g) => g.data.device === deviceSlug);
       <span>{device.name}</span>
     </nav>
 
-    <header class="hero" style="margin-bottom: 24px;">
+    <header class="hero" style="margin-bottom: 22px;">
+      <span class="pill pill--accent" style="margin-bottom: 10px;">
+        {device.subtitle} · {device.software}
+      </span>
       <h1 class="page-title">{device.name}</h1>
-      <p class="page-subtitle">{device.subtitle} · {device.software}. {device.description}</p>
+      <p class="page-subtitle" style="margin-bottom: 0;">{device.description}</p>
     </header>
 
     <div class="filter-bar" role="group" aria-label="Фильтр по уровню сложности">
@@ -45,26 +49,35 @@ const guides = allGuides.filter((g) => g.data.device === deviceSlug);
       </button>
     </div>
 
-    <ul class="guide-rows" id="device-guide-list">
+    <div class="guide-grid" id="device-guide-list">
       {guides.map((guide) => (
-        <li class="guide-row" data-guide-level={guide.data.level}>
-          <a href={getGuideUrl(guide)} class="guide-row__link">
-            <span class="guide-row__title">{guide.data.title}</span>
-            <span class="guide-row__meta">
-              {guide.data.category} · {guide.data.level} · {guide.data.duration}
-            </span>
-          </a>
-        </li>
+        <a
+          href={getGuideUrl(guide)}
+          class="guide-card"
+          data-guide-level={guide.data.level}
+        >
+          <div class="guide-card__pills">
+            <span class="pill pill--accent">{guide.data.category}</span>
+            <span class="pill">{guide.data.level}</span>
+            <span class="pill">{guide.data.duration}</span>
+          </div>
+          <h2 class="guide-card__title">{guide.data.title}</h2>
+          <p class="guide-card__summary">{guide.data.summary}</p>
+          <div class="guide-card__footer">
+            <span>Шагов: {guide.data.steps.length}</span>
+            <span>Открыть →</span>
+          </div>
+        </a>
       ))}
-    </ul>
+    </div>
   </div>
 </BaseLayout>
 
 <script is:inline>
   (function () {
     var chips = document.querySelectorAll('[data-level-filter]');
-    var rows = document.querySelectorAll('[data-guide-level]');
-    if (!chips.length || !rows.length) return;
+    var cards = document.querySelectorAll('[data-guide-level]');
+    if (!chips.length || !cards.length) return;
 
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
@@ -72,10 +85,10 @@ const guides = allGuides.filter((g) => g.data.device === deviceSlug);
         chips.forEach(function (c) {
           c.classList.toggle('is-active', c === chip);
         });
-        rows.forEach(function (row) {
-          var level = row.getAttribute('data-guide-level');
+        cards.forEach(function (card) {
+          var level = card.getAttribute('data-guide-level');
           var show = filter === 'all' || level === filter;
-          row.style.display = show ? '' : 'none';
+          card.style.display = show ? '' : 'none';
         });
       });
     });

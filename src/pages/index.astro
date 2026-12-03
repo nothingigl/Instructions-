@@ -7,9 +7,9 @@ import { getGuideUrl, sortGuides } from '../utils/guides';
 
 const allGuides = sortGuides(await getCollection('guides'));
 
-const guidesByDevice = {
-  'bambu-lab': allGuides.filter((g) => g.data.device === 'bambu-lab'),
-  'falcon-2-pro': allGuides.filter((g) => g.data.device === 'falcon-2-pro'),
+const countsByDevice = {
+  'bambu-lab': allGuides.filter((g) => g.data.device === 'bambu-lab').length,
+  'falcon-2-pro': allGuides.filter((g) => g.data.device === 'falcon-2-pro').length,
 };
 
 const searchItems: SearchItem[] = allGuides.map((guide) => {
@@ -40,6 +40,8 @@ const searchItems: SearchItem[] = allGuides.map((guide) => {
   };
 });
 
+const starterGuides = allGuides.filter((g) => g.data.level === 'Новичок').slice(0, 4);
+
 function pluralGuides(n: number): string {
   const mod10 = n % 10;
   const mod100 = n % 100;
@@ -53,38 +55,47 @@ function pluralGuides(n: number): string {
   <div class="container">
     <section class="hero">
       <h1 class="hero__title">Фото-инструкции мастерской</h1>
-      <p class="hero__subtitle">
-        Один шаг — одно действие — одно фото.
-      </p>
+      <p class="hero__subtitle">Один шаг — одно действие — одно фото.</p>
       <SearchBar items={searchItems} />
     </section>
 
-    {DEVICE_LIST.map((device) => {
-      const guides = guidesByDevice[device.slug];
-      return (
-        <section class="device-section" aria-labelledby={`section-${device.slug}`}>
-          <div class="device-section__head">
-            <h2 id={`section-${device.slug}`} class="device-section__title">
-              <a href={`/${device.slug}/`}>{device.name}</a>
-            </h2>
-            <span class="device-section__count">{pluralGuides(guides.length)}</span>
-          </div>
-          <p class="device-section__desc">{device.subtitle} · {device.software}</p>
+    <section aria-label="Оборудование">
+      <div class="device-grid">
+        {DEVICE_LIST.map((device) => (
+          <a href={`/${device.slug}/`} class:list={['device-card', device.accentClass]}>
+            <div class="device-card__top">
+              <h2 class="device-card__title">{device.name}</h2>
+              <span class="device-card__count">{pluralGuides(countsByDevice[device.slug])}</span>
+            </div>
+            <p class="device-card__desc">{device.description}</p>
+            <span class="device-card__cta">Открыть раздел →</span>
+          </a>
+        ))}
+      </div>
+    </section>
 
-          <ul class="guide-rows">
-            {guides.map((guide) => (
-              <li class="guide-row">
-                <a href={getGuideUrl(guide)} class="guide-row__link">
-                  <span class="guide-row__title">{guide.data.title}</span>
-                  <span class="guide-row__meta">
-                    {guide.data.category} · {guide.data.level} · {guide.data.duration}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      );
-    })}
+    <section aria-labelledby="quick-start-heading">
+      <h2 id="quick-start-heading" class="section-heading">С чего начать</h2>
+      <div class="guide-grid">
+        {starterGuides.map((guide) => {
+          const device = DEVICES[guide.data.device];
+          return (
+            <a href={getGuideUrl(guide)} class:list={['guide-card', device.accentClass]}>
+              <div class="guide-card__pills">
+                <span class="pill pill--accent">{device.name}</span>
+                <span class="pill">{guide.data.level}</span>
+                <span class="pill">{guide.data.duration}</span>
+              </div>
+              <h3 class="guide-card__title">{guide.data.title}</h3>
+              <p class="guide-card__summary">{guide.data.summary}</p>
+              <div class="guide-card__footer">
+                <span>Шагов: {guide.data.steps.length}</span>
+                <span>Открыть →</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
   </div>
 </BaseLayout>
