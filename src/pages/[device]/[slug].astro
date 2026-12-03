@@ -1,0 +1,360 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StepCard from '../../components/StepCard.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import { DEVICES } from '../../data/devices';
+import { getGuideSlug } from '../../utils/guides';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((guide) => ({
+    params: {
+      device: guide.data.device,
+      slug: getGuideSlug(guide),
+    },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+const { data } = guide;
+const device = DEVICES[data.device];
+const totalSteps = data.steps.length;
+---
+
+<BaseLayout
+  title={`${data.title} — ${device.name}`}
+  description={data.summary}
+  accentClass={device.accentClass}
+>
+  <div class="container container--guide">
+    <nav class="breadcrumbs" aria-label="Навигация">
+      <a href="/">Главная</a>
+      <span aria-hidden="true">/</span>
+      <a href={`/${device.slug}/`}>{device.name}</a>
+      <span aria-hidden="true">/</span>
+      <span>{data.title}</span>
+    </nav>
+
+    <header class="guide-header">
+      <div class="guide-header__top">
+        <div class="guide-header__badges">
+          <span class="badge badge--device">{device.name}</span>
+          <span
+            class:list={[
+              'badge',
+              data.level === 'Новичок' ? 'badge--beginner' : 'badge--medium',
+            ]}
+          >
+            {data.level}
+          </span>
+          <span class="badge badge--neutral">{data.duration}</span>
+          <span class="badge badge--neutral">Шагов: {totalSteps}</span>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn--secondary btn--sm no-print"
+          id="print-guide-btn"
+          aria-label="Распечатать инструкцию"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect width="12" height="8" x="6" y="14" />
+          </svg>
+          Печать
+        </button>
+      </div>
+
+      <h1 class="guide-header__title">{data.title}</h1>
+      <p class="guide-header__summary">{data.summary}</p>
+    </header>
+
+    <section class="info-grid" aria-label="Подготовка и безопасность">
+      <div class="info-box">
+        <h2 class="info-box__title">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+          </svg>
+          Что понадобится
+        </h2>
+        <div class="req-columns">
+          {data.requirements.tools.length > 0 && (
+            <div>
+              <p class="req-group__label">Инструменты</p>
+              <ul class="clean-list">
+                {data.requirements.tools.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          )}
+          {data.requirements.materials.length > 0 && (
+            <div>
+              <p class="req-group__label">Материалы</p>
+              <ul class="clean-list">
+                {data.requirements.materials.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {data.safety.length > 0 && (
+        <div class="safety-box" role="note" aria-label="Предупреждения по безопасности">
+          <h2 class="info-box__title">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+              <path d="M12 9v4M12 17h.01" />
+            </svg>
+            Безопасность
+          </h2>
+          <ul class="clean-list">
+            {data.safety.map((rule) => <li>{rule}</li>)}
+          </ul>
+        </div>
+      )}
+    </section>
+
+    <div class="steps-toolbar" aria-label="Навигация по шагам">
+      <div class="steps-toolbar__row">
+        <span id="steps-progress-label" class="steps-progress-label">
+          Шаг 1 из {totalSteps}
+        </span>
+        <button type="button" id="toggle-view-mode" class="mode-toggle">
+          Показать все шаги
+        </button>
+      </div>
+
+      <div class="steps-progress-bar" aria-hidden="true">
+        <div
+          id="steps-progress-fill"
+          class="steps-progress-bar__fill"
+          style={`width: ${Math.round((1 / totalSteps) * 100)}%`}
+        />
+      </div>
+
+      <div class="step-anchors" role="navigation" aria-label="Якоря по шагам">
+        {data.steps.map((step, idx) => (
+          <a
+            href={`#step-${idx + 1}`}
+            class:list={['step-anchor', { 'is-active': idx === 0 }]}
+            data-step-anchor={idx}
+            title={`Шаг ${idx + 1}: ${step.title}`}
+          >
+            {idx + 1}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <section
+      id="steps-list"
+      class="steps-list"
+      data-view-mode="single"
+      data-total-steps={totalSteps}
+      aria-label="Шаги инструкции"
+    >
+      {data.steps.map((step, idx) => (
+        <StepCard
+          stepNumber={idx + 1}
+          totalSteps={totalSteps}
+          title={step.title}
+          text={step.text}
+          photo={step.photo}
+          photoPrompt={step.photoPrompt}
+          annotations={step.annotations}
+          isCurrent={idx === 0}
+        />
+      ))}
+    </section>
+
+    <div id="step-nav-bar" class="step-nav-bar no-print">
+      <button type="button" id="btn-prev-step" class="btn btn--secondary" disabled>
+        ← Назад
+      </button>
+      <button type="button" id="btn-next-step" class="btn btn--primary">
+        Далее →
+      </button>
+    </div>
+
+    <section class="after-steps" aria-label="Разбор ошибок и решение проблем">
+      {data.commonMistakes.length > 0 && (
+        <div class="qa-card qa-card--warning">
+          <h2 class="qa-card__title">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4M12 16h.01" />
+            </svg>
+            Частые ошибки
+          </h2>
+          <div class="qa-list">
+            {data.commonMistakes.map((item) => (
+              <div class="qa-item">
+                <div class="qa-item__q">{item.mistake}</div>
+                <div class="qa-item__a">{item.fix}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {data.troubleshooting.length > 0 && (
+        <div class="qa-card">
+          <h2 class="qa-card__title">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01" />
+            </svg>
+            Если не получилось
+          </h2>
+          <div class="qa-list">
+            {data.troubleshooting.map((item) => (
+              <div class="qa-item">
+                <div class="qa-item__q">{item.problem}</div>
+                <div class="qa-item__a">{item.solution}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  </div>
+
+  <Lightbox />
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var list = document.getElementById('steps-list');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.step-card'));
+    var anchors = Array.prototype.slice.call(document.querySelectorAll('[data-step-anchor]'));
+    var prevBtn = document.getElementById('btn-prev-step');
+    var nextBtn = document.getElementById('btn-next-step');
+    var labelEl = document.getElementById('steps-progress-label');
+    var fillEl = document.getElementById('steps-progress-fill');
+    var modeBtn = document.getElementById('toggle-view-mode');
+    var navBar = document.getElementById('step-nav-bar');
+    var printBtn = document.getElementById('print-guide-btn');
+
+    if (printBtn) {
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+    }
+
+    if (!list || cards.length === 0) return;
+
+    var total = cards.length;
+    var current = 0;
+    var viewMode = 'single';
+
+    function parseHash() {
+      var m = window.location.hash.match(/^#step-(\d+)$/);
+      if (!m) return null;
+      var idx = parseInt(m[1], 10) - 1;
+      if (idx >= 0 && idx < total) return idx;
+      return null;
+    }
+
+    function updateUI(scrollIntoView) {
+      cards.forEach(function (card, idx) {
+        card.classList.toggle('is-current', idx === current);
+      });
+
+      anchors.forEach(function (a, idx) {
+        a.classList.toggle('is-active', idx === current);
+        a.classList.toggle('is-done', idx < current);
+        if (idx === current) {
+          a.setAttribute('aria-current', 'step');
+        } else {
+          a.removeAttribute('aria-current');
+        }
+      });
+
+      if (labelEl) {
+        labelEl.textContent = 'Шаг ' + (current + 1) + ' из ' + total;
+      }
+
+      if (fillEl) {
+        fillEl.style.width = Math.round(((current + 1) / total) * 100) + '%';
+      }
+
+      if (prevBtn) {
+        prevBtn.disabled = current === 0;
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = current === total - 1;
+        nextBtn.textContent = current === total - 1 ? 'Готово ✓' : 'Далее →';
+      }
+
+      if (scrollIntoView) {
+        var target = cards[current];
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function goTo(index, updateHash, scroll) {
+      current = Math.max(0, Math.min(total - 1, index));
+      if (updateHash && history.replaceState) {
+        history.replaceState(null, '', '#step-' + (current + 1));
+      }
+      updateUI(scroll);
+    }
+
+    anchors.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var idx = parseInt(a.getAttribute('data-step-anchor') || '0', 10);
+        goTo(idx, true, viewMode === 'all');
+      });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        if (current > 0) goTo(current - 1, true, true);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        if (current < total - 1) goTo(current + 1, true, true);
+      });
+    }
+
+    if (modeBtn) {
+      modeBtn.addEventListener('click', function () {
+        viewMode = viewMode === 'single' ? 'all' : 'single';
+        list.setAttribute('data-view-mode', viewMode);
+        modeBtn.textContent = viewMode === 'single' ? 'Показать все шаги' : 'По одному шагу';
+        if (navBar) {
+          navBar.style.display = viewMode === 'single' ? '' : 'none';
+        }
+      });
+    }
+
+    window.addEventListener('hashchange', function () {
+      var hashIdx = parseHash();
+      if (hashIdx !== null) {
+        goTo(hashIdx, false, viewMode === 'all');
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var lightbox = document.getElementById('photo-lightbox');
+      if (lightbox && lightbox.classList.contains('is-open')) return;
+      if (viewMode !== 'single') return;
+      if (e.key === 'ArrowRight' && current < total - 1) {
+        goTo(current + 1, true, false);
+      } else if (e.key === 'ArrowLeft' && current > 0) {
+        goTo(current - 1, true, false);
+      }
+    });
+
+    var initialIdx = parseHash();
+    goTo(initialIdx !== null ? initialIdx : 0, false, false);
+  })();
+</script>

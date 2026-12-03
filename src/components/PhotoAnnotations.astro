@@ -1,0 +1,184 @@
+---
+import type { AnnotationColor, StepAnnotation } from '../data/annotations';
+
+interface Props {
+  annotations: StepAnnotation[];
+  idPrefix: string;
+}
+
+const { annotations, idPrefix } = Astro.props;
+
+const COLOR_MAP: Record<AnnotationColor, string> = {
+  accent: '#22c55e',
+  warning: '#f59e0b',
+  danger: '#ef4444',
+  white: '#ffffff',
+};
+
+const getColor = (c?: AnnotationColor) => COLOR_MAP[c ?? 'warning'];
+---
+
+{annotations.length > 0 && (
+  <svg
+    class="annotations-svg"
+    viewBox="0 0 1000 750"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <defs>
+      {Object.entries(COLOR_MAP).map(([key, hex]) => (
+        <marker
+          id={`${idPrefix}-arrow-${key}`}
+          viewBox="0 0 14 14"
+          refX="10"
+          refY="7"
+          markerWidth="9"
+          markerHeight="9"
+          orient="auto-start-reverse"
+        >
+          <path d="M 1 2 L 12 7 L 1 12 z" fill={hex} stroke="#111315" stroke-width="1.2" />
+        </marker>
+      ))}
+    </defs>
+
+    {annotations.map((ann) => {
+      const colorKey: AnnotationColor = ann.color ?? 'warning';
+      const stroke = getColor(colorKey);
+
+      if (ann.type === 'box') {
+        const x = ann.x * 10;
+        const y = ann.y * 7.5;
+        const w = ann.w * 10;
+        const h = ann.h * 7.5;
+        return (
+          <g>
+            <rect
+              x={x}
+              y={y}
+              width={w}
+              height={h}
+              rx="14"
+              fill="none"
+              stroke="rgba(17,19,21,0.75)"
+              stroke-width="11"
+            />
+            <rect
+              x={x}
+              y={y}
+              width={w}
+              height={h}
+              rx="14"
+              fill="rgba(255,255,255,0.06)"
+              stroke={stroke}
+              stroke-width="6"
+            />
+            {ann.label && (
+              <g>
+                <rect
+                  x={x}
+                  y={Math.max(8, y - 42)}
+                  width={Math.min(420, Math.max(96, ann.label.length * 14 + 28))}
+                  height="34"
+                  rx="8"
+                  fill="rgba(17,19,21,0.88)"
+                />
+                <text
+                  x={x + 14}
+                  y={Math.max(8, y - 42) + 23}
+                  fill="#ffffff"
+                  font-size="21"
+                  font-weight="700"
+                  font-family="Inter, sans-serif"
+                >
+                  {ann.label}
+                </text>
+              </g>
+            )}
+          </g>
+        );
+      }
+
+      if (ann.type === 'arrow') {
+        const x1 = ann.from[0] * 10;
+        const y1 = ann.from[1] * 7.5;
+        const x2 = ann.to[0] * 10;
+        const y2 = ann.to[1] * 7.5;
+        return (
+          <g>
+            <line
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              stroke="rgba(17,19,21,0.78)"
+              stroke-width="12"
+              stroke-linecap="round"
+            />
+            <line
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              stroke={stroke}
+              stroke-width="6.5"
+              stroke-linecap="round"
+              marker-end={`url(#${idPrefix}-arrow-${colorKey})`}
+            />
+            {ann.label && (
+              <g>
+                <rect
+                  x={Math.min(720, Math.max(12, x1 - 20))}
+                  y={Math.max(10, y1 - 44)}
+                  width={Math.min(420, Math.max(96, ann.label.length * 14 + 26))}
+                  height="34"
+                  rx="8"
+                  fill="rgba(17,19,21,0.88)"
+                />
+                <text
+                  x={Math.min(720, Math.max(12, x1 - 20)) + 13}
+                  y={Math.max(10, y1 - 44) + 23}
+                  fill="#ffffff"
+                  font-size="21"
+                  font-weight="700"
+                  font-family="Inter, sans-serif"
+                >
+                  {ann.label}
+                </text>
+              </g>
+            )}
+          </g>
+        );
+      }
+
+      if (ann.type === 'badge') {
+        const cx = ann.x * 10;
+        const cy = ann.y * 7.5;
+        return (
+          <g>
+            <circle
+              cx={cx}
+              cy={cy}
+              r="26"
+              fill={stroke}
+              stroke="#111315"
+              stroke-width="5"
+            />
+            <text
+              x={cx}
+              y={cy + 8}
+              text-anchor="middle"
+              fill="#111315"
+              font-size="25"
+              font-weight="800"
+              font-family="JetBrains Mono, monospace"
+            >
+              {ann.number}
+            </text>
+          </g>
+        );
+      }
+
+      return null;
+    })}
+  </svg>
+)}

@@ -1,0 +1,102 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DEVICE_LIST, DEVICES, type DeviceSlug } from '../../data/devices';
+import { getGuideUrl, sortGuides } from '../../utils/guides';
+
+export async function getStaticPaths() {
+  return DEVICE_LIST.map((device) => ({
+    params: { device: device.slug },
+  }));
+}
+
+const deviceSlug = Astro.params.device as DeviceSlug;
+const device = DEVICES[deviceSlug];
+
+const allGuides = sortGuides(await getCollection('guides'));
+const guides = allGuides.filter((g) => g.data.device === deviceSlug);
+---
+
+<BaseLayout
+  title={`${device.name} — инструкции мастерской`}
+  description={device.description}
+  accentClass={device.accentClass}
+>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Навигация">
+      <a href="/">Главная</a>
+      <span aria-hidden="true">/</span>
+      <span>{device.name}</span>
+    </nav>
+
+    <header class="section-head">
+      <div>
+        <span class="badge badge--device" style="margin-bottom: 8px;">{device.subtitle} · {device.software}</span>
+        <h1 class="section-head__title">{device.name}</h1>
+      </div>
+      <p class="section-head__desc">{device.description}</p>
+    </header>
+
+    <div class="filter-bar" role="group" aria-label="Фильтр по уровню сложности">
+      <button type="button" class="filter-chip is-active" data-level-filter="all">
+        Все ({guides.length})
+      </button>
+      <button type="button" class="filter-chip" data-level-filter="Новичок">
+        Новичок ({guides.filter((g) => g.data.level === 'Новичок').length})
+      </button>
+      <button type="button" class="filter-chip" data-level-filter="Средний">
+        Средний ({guides.filter((g) => g.data.level === 'Средний').length})
+      </button>
+    </div>
+
+    <div class="guide-list guide-list--two-col" id="device-guide-list">
+      {guides.map((guide) => (
+        <a
+          href={getGuideUrl(guide)}
+          class="guide-card"
+          data-guide-level={guide.data.level}
+        >
+          <div class="guide-card__meta">
+            <span
+              class:list={[
+                'badge',
+                guide.data.level === 'Новичок' ? 'badge--beginner' : 'badge--medium',
+              ]}
+            >
+              {guide.data.level}
+            </span>
+            <span class="badge badge--neutral">{guide.data.duration}</span>
+          </div>
+          <h2 class="guide-card__title">{guide.data.title}</h2>
+          <p class="guide-card__summary">{guide.data.summary}</p>
+          <div class="guide-card__footer">
+            <span>Шагов: {guide.data.steps.length}</span>
+            <span>Открыть →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var chips = document.querySelectorAll('[data-level-filter]');
+    var cards = document.querySelectorAll('[data-guide-level]');
+    if (!chips.length || !cards.length) return;
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var filter = chip.getAttribute('data-level-filter');
+        chips.forEach(function (c) {
+          c.classList.toggle('is-active', c === chip);
+        });
+        cards.forEach(function (card) {
+          var level = card.getAttribute('data-guide-level');
+          var show = filter === 'all' || level === filter;
+          card.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
