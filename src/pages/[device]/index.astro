@@ -20,7 +20,6 @@ const guides = allGuides.filter((g) => g.data.device === deviceSlug);
 <BaseLayout
   title={`${device.name} — фото-инструкции мастерской`}
   description={device.description}
-  accentClass={device.accentClass}
 >
   <div class="container">
     <nav class="breadcrumbs" aria-label="Навигация">
@@ -29,12 +28,9 @@ const guides = allGuides.filter((g) => g.data.device === deviceSlug);
       <span>{device.name}</span>
     </nav>
 
-    <header class="section-head">
-      <div>
-        <span class="badge badge--device" style="margin-bottom: 8px;">{device.subtitle} · {device.software}</span>
-        <h1 class="section-head__title">{device.name}</h1>
-      </div>
-      <p class="section-head__desc">{device.description}</p>
+    <header class="hero" style="margin-bottom: 24px;">
+      <h1 class="page-title">{device.name}</h1>
+      <p class="page-subtitle">{device.subtitle} · {device.software}. {device.description}</p>
     </header>
 
     <div class="filter-bar" role="group" aria-label="Фильтр по уровню сложности">
@@ -49,42 +45,26 @@ const guides = allGuides.filter((g) => g.data.device === deviceSlug);
       </button>
     </div>
 
-    <div class="guide-list guide-list--two-col" id="device-guide-list">
+    <ul class="guide-rows" id="device-guide-list">
       {guides.map((guide) => (
-        <a
-          href={getGuideUrl(guide)}
-          class="guide-card"
-          data-guide-level={guide.data.level}
-        >
-          <div class="guide-card__meta">
-            <span class="badge badge--device">{guide.data.category}</span>
-            <span
-              class:list={[
-                'badge',
-                guide.data.level === 'Новичок' ? 'badge--beginner' : 'badge--medium',
-              ]}
-            >
-              {guide.data.level}
+        <li class="guide-row" data-guide-level={guide.data.level}>
+          <a href={getGuideUrl(guide)} class="guide-row__link">
+            <span class="guide-row__title">{guide.data.title}</span>
+            <span class="guide-row__meta">
+              {guide.data.category} · {guide.data.level} · {guide.data.duration}
             </span>
-            <span class="badge badge--neutral">{guide.data.duration}</span>
-          </div>
-          <h2 class="guide-card__title">{guide.data.title}</h2>
-          <p class="guide-card__summary">{guide.data.summary}</p>
-          <div class="guide-card__footer">
-            <span>Шагов: {guide.data.steps.length}</span>
-            <span>Открыть →</span>
-          </div>
-        </a>
+          </a>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </BaseLayout>
 
 <script is:inline>
   (function () {
     var chips = document.querySelectorAll('[data-level-filter]');
-    var cards = document.querySelectorAll('[data-guide-level]');
-    if (!chips.length || !cards.length) return;
+    var rows = document.querySelectorAll('[data-guide-level]');
+    if (!chips.length || !rows.length) return;
 
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
@@ -92,10 +72,10 @@ const guides = allGuides.filter((g) => g.data.device === deviceSlug);
         chips.forEach(function (c) {
           c.classList.toggle('is-active', c === chip);
         });
-        cards.forEach(function (card) {
-          var level = card.getAttribute('data-guide-level');
+        rows.forEach(function (row) {
+          var level = row.getAttribute('data-guide-level');
           var show = filter === 'all' || level === filter;
-          card.style.display = show ? '' : 'none';
+          row.style.display = show ? '' : 'none';
         });
       });
     });

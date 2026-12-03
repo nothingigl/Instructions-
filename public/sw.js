@@ -1,4 +1,4 @@
-const CACHE_NAME = 'workshop-guides-v2';
+const CACHE_NAME = 'workshop-guides-v3';
 
 const CORE_ASSETS = [
   '/',

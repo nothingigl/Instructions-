@@ -9,13 +9,13 @@ interface Props {
 const { annotations, idPrefix } = Astro.props;
 
 const COLOR_MAP: Record<AnnotationColor, string> = {
-  accent: '#22c55e',
-  warning: '#f59e0b',
-  danger: '#ef4444',
+  accent: '#0a84ff',
+  warning: '#eab308',
+  danger: '#d93025',
   white: '#ffffff',
 };
 
-const getColor = (c?: AnnotationColor) => COLOR_MAP[c ?? 'warning'];
+const getColor = (c?: AnnotationColor) => COLOR_MAP[c ?? 'accent'];
 ---
 
 {annotations.length > 0 && (
