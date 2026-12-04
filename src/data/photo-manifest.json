@@ -1,114 +1,380 @@
 {
-  "/photos/bambu-lab/filament-change/ams-01.jpg": {
-    "original": "/photos/bambu-lab/filament-change/ams-01.jpg",
+  "/photos/bambu-lab/bambu-studio/step-01.jpg": {
+    "original": "/photos/bambu-lab/bambu-studio/step-01.jpg",
     "width": 1200,
     "height": 900,
-    "defaultWebp": "/photos-optimized/bambu-lab/filament-change/ams-01-960w.webp",
-    "webpSrcset": "/photos-optimized/bambu-lab/filament-change/ams-01-640w.webp 640w, /photos-optimized/bambu-lab/filament-change/ams-01-960w.webp 960w, /photos-optimized/bambu-lab/filament-change/ams-01-1200w.webp 1200w"
+    "defaultWebp": "/photos-optimized/bambu-lab/bambu-studio/step-01-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/bambu-studio/step-01-640w.webp 640w, /photos-optimized/bambu-lab/bambu-studio/step-01-960w.webp 960w, /photos-optimized/bambu-lab/bambu-studio/step-01-1200w.webp 1200w"
   },
-  "bambu-lab/filament-change/ams-01": {
-    "original": "/photos/bambu-lab/filament-change/ams-01.jpg",
+  "bambu-lab/bambu-studio/step-01": {
+    "original": "/photos/bambu-lab/bambu-studio/step-01.jpg",
     "width": 1200,
     "height": 900,
-    "defaultWebp": "/photos-optimized/bambu-lab/filament-change/ams-01-960w.webp",
-    "webpSrcset": "/photos-optimized/bambu-lab/filament-change/ams-01-640w.webp 640w, /photos-optimized/bambu-lab/filament-change/ams-01-960w.webp 960w, /photos-optimized/bambu-lab/filament-change/ams-01-1200w.webp 1200w"
+    "defaultWebp": "/photos-optimized/bambu-lab/bambu-studio/step-01-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/bambu-studio/step-01-640w.webp 640w, /photos-optimized/bambu-lab/bambu-studio/step-01-960w.webp 960w, /photos-optimized/bambu-lab/bambu-studio/step-01-1200w.webp 1200w"
   },
-  "/photos/bambu-lab/filament-change/ams-05.jpg": {
-    "original": "/photos/bambu-lab/filament-change/ams-05.jpg",
+  "/photos/bambu-lab/bambu-studio/step-02.jpg": {
+    "original": "/photos/bambu-lab/bambu-studio/step-02.jpg",
     "width": 1200,
     "height": 900,
-    "defaultWebp": "/photos-optimized/bambu-lab/filament-change/ams-05-960w.webp",
-    "webpSrcset": "/photos-optimized/bambu-lab/filament-change/ams-05-640w.webp 640w, /photos-optimized/bambu-lab/filament-change/ams-05-960w.webp 960w, /photos-optimized/bambu-lab/filament-change/ams-05-1200w.webp 1200w"
+    "defaultWebp": "/photos-optimized/bambu-lab/bambu-studio/step-02-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/bambu-studio/step-02-640w.webp 640w, /photos-optimized/bambu-lab/bambu-studio/step-02-960w.webp 960w, /photos-optimized/bambu-lab/bambu-studio/step-02-1200w.webp 1200w"
   },
-  "bambu-lab/filament-change/ams-05": {
-    "original": "/photos/bambu-lab/filament-change/ams-05.jpg",
+  "bambu-lab/bambu-studio/step-02": {
+    "original": "/photos/bambu-lab/bambu-studio/step-02.jpg",
     "width": 1200,
     "height": 900,
-    "defaultWebp": "/photos-optimized/bambu-lab/filament-change/ams-05-960w.webp",
-    "webpSrcset": "/photos-optimized/bambu-lab/filament-change/ams-05-640w.webp 640w, /photos-optimized/bambu-lab/filament-change/ams-05-960w.webp 960w, /photos-optimized/bambu-lab/filament-change/ams-05-1200w.webp 1200w"
+    "defaultWebp": "/photos-optimized/bambu-lab/bambu-studio/step-02-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/bambu-studio/step-02-640w.webp 640w, /photos-optimized/bambu-lab/bambu-studio/step-02-960w.webp 960w, /photos-optimized/bambu-lab/bambu-studio/step-02-1200w.webp 1200w"
   },
-  "/photos/bambu-lab/filament-change/ams-x1p1-04.jpg": {
-    "original": "/photos/bambu-lab/filament-change/ams-x1p1-04.jpg",
+  "/photos/bambu-lab/bambu-studio/step-03.jpg": {
+    "original": "/photos/bambu-lab/bambu-studio/step-03.jpg",
     "width": 1200,
     "height": 900,
-    "defaultWebp": "/photos-optimized/bambu-lab/filament-change/ams-x1p1-04-960w.webp",
-    "webpSrcset": "/photos-optimized/bambu-lab/filament-change/ams-x1p1-04-640w.webp 640w, /photos-optimized/bambu-lab/filament-change/ams-x1p1-04-960w.webp 960w, /photos-optimized/bambu-lab/filament-change/ams-x1p1-04-1200w.webp 1200w"
+    "defaultWebp": "/photos-optimized/bambu-lab/bambu-studio/step-03-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/bambu-studio/step-03-640w.webp 640w, /photos-optimized/bambu-lab/bambu-studio/step-03-960w.webp 960w, /photos-optimized/bambu-lab/bambu-studio/step-03-1200w.webp 1200w"
   },
-  "bambu-lab/filament-change/ams-x1p1-04": {
-    "original": "/photos/bambu-lab/filament-change/ams-x1p1-04.jpg",
+  "bambu-lab/bambu-studio/step-03": {
+    "original": "/photos/bambu-lab/bambu-studio/step-03.jpg",
     "width": 1200,
     "height": 900,
-    "defaultWebp": "/photos-optimized/bambu-lab/filament-change/ams-x1p1-04-960w.webp",
-    "webpSrcset": "/photos-optimized/bambu-lab/filament-change/ams-x1p1-04-640w.webp 640w, /photos-optimized/bambu-lab/filament-change/ams-x1p1-04-960w.webp 960w, /photos-optimized/bambu-lab/filament-change/ams-x1p1-04-1200w.webp 1200w"
+    "defaultWebp": "/photos-optimized/bambu-lab/bambu-studio/step-03-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/bambu-studio/step-03-640w.webp 640w, /photos-optimized/bambu-lab/bambu-studio/step-03-960w.webp 960w, /photos-optimized/bambu-lab/bambu-studio/step-03-1200w.webp 1200w"
   },
-  "/photos/bambu-lab/filament-change/step-06.jpg": {
-    "original": "/photos/bambu-lab/filament-change/step-06.jpg",
+  "/photos/bambu-lab/bambu-studio/step-04.jpg": {
+    "original": "/photos/bambu-lab/bambu-studio/step-04.jpg",
     "width": 1200,
     "height": 900,
-    "defaultWebp": "/photos-optimized/bambu-lab/filament-change/step-06-960w.webp",
-    "webpSrcset": "/photos-optimized/bambu-lab/filament-change/step-06-640w.webp 640w, /photos-optimized/bambu-lab/filament-change/step-06-960w.webp 960w, /photos-optimized/bambu-lab/filament-change/step-06-1200w.webp 1200w"
+    "defaultWebp": "/photos-optimized/bambu-lab/bambu-studio/step-04-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/bambu-studio/step-04-640w.webp 640w, /photos-optimized/bambu-lab/bambu-studio/step-04-960w.webp 960w, /photos-optimized/bambu-lab/bambu-studio/step-04-1200w.webp 1200w"
   },
-  "bambu-lab/filament-change/step-06": {
-    "original": "/photos/bambu-lab/filament-change/step-06.jpg",
+  "bambu-lab/bambu-studio/step-04": {
+    "original": "/photos/bambu-lab/bambu-studio/step-04.jpg",
     "width": 1200,
     "height": 900,
-    "defaultWebp": "/photos-optimized/bambu-lab/filament-change/step-06-960w.webp",
-    "webpSrcset": "/photos-optimized/bambu-lab/filament-change/step-06-640w.webp 640w, /photos-optimized/bambu-lab/filament-change/step-06-960w.webp 960w, /photos-optimized/bambu-lab/filament-change/step-06-1200w.webp 1200w"
+    "defaultWebp": "/photos-optimized/bambu-lab/bambu-studio/step-04-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/bambu-studio/step-04-640w.webp 640w, /photos-optimized/bambu-lab/bambu-studio/step-04-960w.webp 960w, /photos-optimized/bambu-lab/bambu-studio/step-04-1200w.webp 1200w"
   },
-  "/photos/bambu-lab/first-print/step-03.jpg": {
-    "original": "/photos/bambu-lab/first-print/step-03.jpg",
+  "/photos/bambu-lab/bambu-studio/step-05.jpg": {
+    "original": "/photos/bambu-lab/bambu-studio/step-05.jpg",
     "width": 1200,
     "height": 900,
-    "defaultWebp": "/photos-optimized/bambu-lab/first-print/step-03-960w.webp",
-    "webpSrcset": "/photos-optimized/bambu-lab/first-print/step-03-640w.webp 640w, /photos-optimized/bambu-lab/first-print/step-03-960w.webp 960w, /photos-optimized/bambu-lab/first-print/step-03-1200w.webp 1200w"
+    "defaultWebp": "/photos-optimized/bambu-lab/bambu-studio/step-05-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/bambu-studio/step-05-640w.webp 640w, /photos-optimized/bambu-lab/bambu-studio/step-05-960w.webp 960w, /photos-optimized/bambu-lab/bambu-studio/step-05-1200w.webp 1200w"
   },
-  "bambu-lab/first-print/step-03": {
-    "original": "/photos/bambu-lab/first-print/step-03.jpg",
+  "bambu-lab/bambu-studio/step-05": {
+    "original": "/photos/bambu-lab/bambu-studio/step-05.jpg",
     "width": 1200,
     "height": 900,
-    "defaultWebp": "/photos-optimized/bambu-lab/first-print/step-03-960w.webp",
-    "webpSrcset": "/photos-optimized/bambu-lab/first-print/step-03-640w.webp 640w, /photos-optimized/bambu-lab/first-print/step-03-960w.webp 960w, /photos-optimized/bambu-lab/first-print/step-03-1200w.webp 1200w"
+    "defaultWebp": "/photos-optimized/bambu-lab/bambu-studio/step-05-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/bambu-studio/step-05-640w.webp 640w, /photos-optimized/bambu-lab/bambu-studio/step-05-960w.webp 960w, /photos-optimized/bambu-lab/bambu-studio/step-05-1200w.webp 1200w"
   },
-  "/photos/bambu-lab/first-print/step-04.jpg": {
-    "original": "/photos/bambu-lab/first-print/step-04.jpg",
+  "/photos/bambu-lab/bambu-studio/step-06.jpg": {
+    "original": "/photos/bambu-lab/bambu-studio/step-06.jpg",
     "width": 1200,
     "height": 900,
-    "defaultWebp": "/photos-optimized/bambu-lab/first-print/step-04-960w.webp",
-    "webpSrcset": "/photos-optimized/bambu-lab/first-print/step-04-640w.webp 640w, /photos-optimized/bambu-lab/first-print/step-04-960w.webp 960w, /photos-optimized/bambu-lab/first-print/step-04-1200w.webp 1200w"
+    "defaultWebp": "/photos-optimized/bambu-lab/bambu-studio/step-06-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/bambu-studio/step-06-640w.webp 640w, /photos-optimized/bambu-lab/bambu-studio/step-06-960w.webp 960w, /photos-optimized/bambu-lab/bambu-studio/step-06-1200w.webp 1200w"
   },
-  "bambu-lab/first-print/step-04": {
-    "original": "/photos/bambu-lab/first-print/step-04.jpg",
+  "bambu-lab/bambu-studio/step-06": {
+    "original": "/photos/bambu-lab/bambu-studio/step-06.jpg",
     "width": 1200,
     "height": 900,
-    "defaultWebp": "/photos-optimized/bambu-lab/first-print/step-04-960w.webp",
-    "webpSrcset": "/photos-optimized/bambu-lab/first-print/step-04-640w.webp 640w, /photos-optimized/bambu-lab/first-print/step-04-960w.webp 960w, /photos-optimized/bambu-lab/first-print/step-04-1200w.webp 1200w"
+    "defaultWebp": "/photos-optimized/bambu-lab/bambu-studio/step-06-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/bambu-studio/step-06-640w.webp 640w, /photos-optimized/bambu-lab/bambu-studio/step-06-960w.webp 960w, /photos-optimized/bambu-lab/bambu-studio/step-06-1200w.webp 1200w"
   },
-  "/photos/bambu-lab/first-print/step-05.jpg": {
-    "original": "/photos/bambu-lab/first-print/step-05.jpg",
+  "/photos/bambu-lab/bambu-studio/step-07.jpg": {
+    "original": "/photos/bambu-lab/bambu-studio/step-07.jpg",
     "width": 1200,
     "height": 900,
-    "defaultWebp": "/photos-optimized/bambu-lab/first-print/step-05-960w.webp",
-    "webpSrcset": "/photos-optimized/bambu-lab/first-print/step-05-640w.webp 640w, /photos-optimized/bambu-lab/first-print/step-05-960w.webp 960w, /photos-optimized/bambu-lab/first-print/step-05-1200w.webp 1200w"
+    "defaultWebp": "/photos-optimized/bambu-lab/bambu-studio/step-07-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/bambu-studio/step-07-640w.webp 640w, /photos-optimized/bambu-lab/bambu-studio/step-07-960w.webp 960w, /photos-optimized/bambu-lab/bambu-studio/step-07-1200w.webp 1200w"
   },
-  "bambu-lab/first-print/step-05": {
-    "original": "/photos/bambu-lab/first-print/step-05.jpg",
+  "bambu-lab/bambu-studio/step-07": {
+    "original": "/photos/bambu-lab/bambu-studio/step-07.jpg",
     "width": 1200,
     "height": 900,
-    "defaultWebp": "/photos-optimized/bambu-lab/first-print/step-05-960w.webp",
-    "webpSrcset": "/photos-optimized/bambu-lab/first-print/step-05-640w.webp 640w, /photos-optimized/bambu-lab/first-print/step-05-960w.webp 960w, /photos-optimized/bambu-lab/first-print/step-05-1200w.webp 1200w"
+    "defaultWebp": "/photos-optimized/bambu-lab/bambu-studio/step-07-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/bambu-studio/step-07-640w.webp 640w, /photos-optimized/bambu-lab/bambu-studio/step-07-960w.webp 960w, /photos-optimized/bambu-lab/bambu-studio/step-07-1200w.webp 1200w"
   },
-  "/photos/falcon-2-pro/material-test/step-03.jpg": {
-    "original": "/photos/falcon-2-pro/material-test/step-03.jpg",
+  "/photos/bambu-lab/bambu-studio/step-08.jpg": {
+    "original": "/photos/bambu-lab/bambu-studio/step-08.jpg",
     "width": 1200,
     "height": 900,
-    "defaultWebp": "/photos-optimized/falcon-2-pro/material-test/step-03-960w.webp",
-    "webpSrcset": "/photos-optimized/falcon-2-pro/material-test/step-03-640w.webp 640w, /photos-optimized/falcon-2-pro/material-test/step-03-960w.webp 960w, /photos-optimized/falcon-2-pro/material-test/step-03-1200w.webp 1200w"
+    "defaultWebp": "/photos-optimized/bambu-lab/bambu-studio/step-08-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/bambu-studio/step-08-640w.webp 640w, /photos-optimized/bambu-lab/bambu-studio/step-08-960w.webp 960w, /photos-optimized/bambu-lab/bambu-studio/step-08-1200w.webp 1200w"
   },
-  "falcon-2-pro/material-test/step-03": {
-    "original": "/photos/falcon-2-pro/material-test/step-03.jpg",
+  "bambu-lab/bambu-studio/step-08": {
+    "original": "/photos/bambu-lab/bambu-studio/step-08.jpg",
     "width": 1200,
     "height": 900,
-    "defaultWebp": "/photos-optimized/falcon-2-pro/material-test/step-03-960w.webp",
-    "webpSrcset": "/photos-optimized/falcon-2-pro/material-test/step-03-640w.webp 640w, /photos-optimized/falcon-2-pro/material-test/step-03-960w.webp 960w, /photos-optimized/falcon-2-pro/material-test/step-03-1200w.webp 1200w"
+    "defaultWebp": "/photos-optimized/bambu-lab/bambu-studio/step-08-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/bambu-studio/step-08-640w.webp 640w, /photos-optimized/bambu-lab/bambu-studio/step-08-960w.webp 960w, /photos-optimized/bambu-lab/bambu-studio/step-08-1200w.webp 1200w"
+  },
+  "/photos/bambu-lab/filament-setup/ams-01.jpg": {
+    "original": "/photos/bambu-lab/filament-setup/ams-01.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/filament-setup/ams-01-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/filament-setup/ams-01-640w.webp 640w, /photos-optimized/bambu-lab/filament-setup/ams-01-960w.webp 960w, /photos-optimized/bambu-lab/filament-setup/ams-01-1200w.webp 1200w"
+  },
+  "bambu-lab/filament-setup/ams-01": {
+    "original": "/photos/bambu-lab/filament-setup/ams-01.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/filament-setup/ams-01-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/filament-setup/ams-01-640w.webp 640w, /photos-optimized/bambu-lab/filament-setup/ams-01-960w.webp 960w, /photos-optimized/bambu-lab/filament-setup/ams-01-1200w.webp 1200w"
+  },
+  "/photos/bambu-lab/filament-setup/ams-04.jpg": {
+    "original": "/photos/bambu-lab/filament-setup/ams-04.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/filament-setup/ams-04-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/filament-setup/ams-04-640w.webp 640w, /photos-optimized/bambu-lab/filament-setup/ams-04-960w.webp 960w, /photos-optimized/bambu-lab/filament-setup/ams-04-1200w.webp 1200w"
+  },
+  "bambu-lab/filament-setup/ams-04": {
+    "original": "/photos/bambu-lab/filament-setup/ams-04.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/filament-setup/ams-04-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/filament-setup/ams-04-640w.webp 640w, /photos-optimized/bambu-lab/filament-setup/ams-04-960w.webp 960w, /photos-optimized/bambu-lab/filament-setup/ams-04-1200w.webp 1200w"
+  },
+  "/photos/bambu-lab/filament-setup/ams-05.jpg": {
+    "original": "/photos/bambu-lab/filament-setup/ams-05.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/filament-setup/ams-05-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/filament-setup/ams-05-640w.webp 640w, /photos-optimized/bambu-lab/filament-setup/ams-05-960w.webp 960w, /photos-optimized/bambu-lab/filament-setup/ams-05-1200w.webp 1200w"
+  },
+  "bambu-lab/filament-setup/ams-05": {
+    "original": "/photos/bambu-lab/filament-setup/ams-05.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/filament-setup/ams-05-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/filament-setup/ams-05-640w.webp 640w, /photos-optimized/bambu-lab/filament-setup/ams-05-960w.webp 960w, /photos-optimized/bambu-lab/filament-setup/ams-05-1200w.webp 1200w"
+  },
+  "/photos/bambu-lab/filament-setup/ams-06.jpg": {
+    "original": "/photos/bambu-lab/filament-setup/ams-06.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/filament-setup/ams-06-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/filament-setup/ams-06-640w.webp 640w, /photos-optimized/bambu-lab/filament-setup/ams-06-960w.webp 960w, /photos-optimized/bambu-lab/filament-setup/ams-06-1200w.webp 1200w"
+  },
+  "bambu-lab/filament-setup/ams-06": {
+    "original": "/photos/bambu-lab/filament-setup/ams-06.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/filament-setup/ams-06-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/filament-setup/ams-06-640w.webp 640w, /photos-optimized/bambu-lab/filament-setup/ams-06-960w.webp 960w, /photos-optimized/bambu-lab/filament-setup/ams-06-1200w.webp 1200w"
+  },
+  "/photos/bambu-lab/filament-setup/ams-07.jpg": {
+    "original": "/photos/bambu-lab/filament-setup/ams-07.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/filament-setup/ams-07-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/filament-setup/ams-07-640w.webp 640w, /photos-optimized/bambu-lab/filament-setup/ams-07-960w.webp 960w, /photos-optimized/bambu-lab/filament-setup/ams-07-1200w.webp 1200w"
+  },
+  "bambu-lab/filament-setup/ams-07": {
+    "original": "/photos/bambu-lab/filament-setup/ams-07.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/filament-setup/ams-07-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/filament-setup/ams-07-640w.webp 640w, /photos-optimized/bambu-lab/filament-setup/ams-07-960w.webp 960w, /photos-optimized/bambu-lab/filament-setup/ams-07-1200w.webp 1200w"
+  },
+  "/photos/bambu-lab/filament-setup/ext-05.jpg": {
+    "original": "/photos/bambu-lab/filament-setup/ext-05.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/filament-setup/ext-05-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/filament-setup/ext-05-640w.webp 640w, /photos-optimized/bambu-lab/filament-setup/ext-05-960w.webp 960w, /photos-optimized/bambu-lab/filament-setup/ext-05-1200w.webp 1200w"
+  },
+  "bambu-lab/filament-setup/ext-05": {
+    "original": "/photos/bambu-lab/filament-setup/ext-05.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/filament-setup/ext-05-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/filament-setup/ext-05-640w.webp 640w, /photos-optimized/bambu-lab/filament-setup/ext-05-960w.webp 960w, /photos-optimized/bambu-lab/filament-setup/ext-05-1200w.webp 1200w"
+  },
+  "/photos/bambu-lab/filament-setup/ext-06.jpg": {
+    "original": "/photos/bambu-lab/filament-setup/ext-06.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/filament-setup/ext-06-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/filament-setup/ext-06-640w.webp 640w, /photos-optimized/bambu-lab/filament-setup/ext-06-960w.webp 960w, /photos-optimized/bambu-lab/filament-setup/ext-06-1200w.webp 1200w"
+  },
+  "bambu-lab/filament-setup/ext-06": {
+    "original": "/photos/bambu-lab/filament-setup/ext-06.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/filament-setup/ext-06-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/filament-setup/ext-06-640w.webp 640w, /photos-optimized/bambu-lab/filament-setup/ext-06-960w.webp 960w, /photos-optimized/bambu-lab/filament-setup/ext-06-1200w.webp 1200w"
+  },
+  "/photos/bambu-lab/run-project/export-print.jpg": {
+    "original": "/photos/bambu-lab/run-project/export-print.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/run-project/export-print-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/run-project/export-print-640w.webp 640w, /photos-optimized/bambu-lab/run-project/export-print-960w.webp 960w, /photos-optimized/bambu-lab/run-project/export-print-1200w.webp 1200w"
+  },
+  "bambu-lab/run-project/export-print": {
+    "original": "/photos/bambu-lab/run-project/export-print.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/run-project/export-print-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/run-project/export-print-640w.webp 640w, /photos-optimized/bambu-lab/run-project/export-print-960w.webp 960w, /photos-optimized/bambu-lab/run-project/export-print-1200w.webp 1200w"
+  },
+  "/photos/bambu-lab/run-project/laptop-03.jpg": {
+    "original": "/photos/bambu-lab/run-project/laptop-03.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/run-project/laptop-03-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/run-project/laptop-03-640w.webp 640w, /photos-optimized/bambu-lab/run-project/laptop-03-960w.webp 960w, /photos-optimized/bambu-lab/run-project/laptop-03-1200w.webp 1200w"
+  },
+  "bambu-lab/run-project/laptop-03": {
+    "original": "/photos/bambu-lab/run-project/laptop-03.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/run-project/laptop-03-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/run-project/laptop-03-640w.webp 640w, /photos-optimized/bambu-lab/run-project/laptop-03-960w.webp 960w, /photos-optimized/bambu-lab/run-project/laptop-03-1200w.webp 1200w"
+  },
+  "/photos/bambu-lab/run-project/prep-01.jpg": {
+    "original": "/photos/bambu-lab/run-project/prep-01.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/run-project/prep-01-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/run-project/prep-01-640w.webp 640w, /photos-optimized/bambu-lab/run-project/prep-01-960w.webp 960w, /photos-optimized/bambu-lab/run-project/prep-01-1200w.webp 1200w"
+  },
+  "bambu-lab/run-project/prep-01": {
+    "original": "/photos/bambu-lab/run-project/prep-01.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/run-project/prep-01-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/run-project/prep-01-640w.webp 640w, /photos-optimized/bambu-lab/run-project/prep-01-960w.webp 960w, /photos-optimized/bambu-lab/run-project/prep-01-1200w.webp 1200w"
+  },
+  "/photos/bambu-lab/run-project/prep-02.jpg": {
+    "original": "/photos/bambu-lab/run-project/prep-02.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/run-project/prep-02-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/run-project/prep-02-640w.webp 640w, /photos-optimized/bambu-lab/run-project/prep-02-960w.webp 960w, /photos-optimized/bambu-lab/run-project/prep-02-1200w.webp 1200w"
+  },
+  "bambu-lab/run-project/prep-02": {
+    "original": "/photos/bambu-lab/run-project/prep-02.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/bambu-lab/run-project/prep-02-960w.webp",
+    "webpSrcset": "/photos-optimized/bambu-lab/run-project/prep-02-640w.webp 640w, /photos-optimized/bambu-lab/run-project/prep-02-960w.webp 960w, /photos-optimized/bambu-lab/run-project/prep-02-1200w.webp 1200w"
+  },
+  "/photos/falcon-2-pro/device-operation/step-01.jpg": {
+    "original": "/photos/falcon-2-pro/device-operation/step-01.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/falcon-2-pro/device-operation/step-01-960w.webp",
+    "webpSrcset": "/photos-optimized/falcon-2-pro/device-operation/step-01-640w.webp 640w, /photos-optimized/falcon-2-pro/device-operation/step-01-960w.webp 960w, /photos-optimized/falcon-2-pro/device-operation/step-01-1200w.webp 1200w"
+  },
+  "falcon-2-pro/device-operation/step-01": {
+    "original": "/photos/falcon-2-pro/device-operation/step-01.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/falcon-2-pro/device-operation/step-01-960w.webp",
+    "webpSrcset": "/photos-optimized/falcon-2-pro/device-operation/step-01-640w.webp 640w, /photos-optimized/falcon-2-pro/device-operation/step-01-960w.webp 960w, /photos-optimized/falcon-2-pro/device-operation/step-01-1200w.webp 1200w"
+  },
+  "/photos/falcon-2-pro/device-operation/step-02.jpg": {
+    "original": "/photos/falcon-2-pro/device-operation/step-02.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/falcon-2-pro/device-operation/step-02-960w.webp",
+    "webpSrcset": "/photos-optimized/falcon-2-pro/device-operation/step-02-640w.webp 640w, /photos-optimized/falcon-2-pro/device-operation/step-02-960w.webp 960w, /photos-optimized/falcon-2-pro/device-operation/step-02-1200w.webp 1200w"
+  },
+  "falcon-2-pro/device-operation/step-02": {
+    "original": "/photos/falcon-2-pro/device-operation/step-02.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/falcon-2-pro/device-operation/step-02-960w.webp",
+    "webpSrcset": "/photos-optimized/falcon-2-pro/device-operation/step-02-640w.webp 640w, /photos-optimized/falcon-2-pro/device-operation/step-02-960w.webp 960w, /photos-optimized/falcon-2-pro/device-operation/step-02-1200w.webp 1200w"
+  },
+  "/photos/falcon-2-pro/device-operation/step-06.jpg": {
+    "original": "/photos/falcon-2-pro/device-operation/step-06.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/falcon-2-pro/device-operation/step-06-960w.webp",
+    "webpSrcset": "/photos-optimized/falcon-2-pro/device-operation/step-06-640w.webp 640w, /photos-optimized/falcon-2-pro/device-operation/step-06-960w.webp 960w, /photos-optimized/falcon-2-pro/device-operation/step-06-1200w.webp 1200w"
+  },
+  "falcon-2-pro/device-operation/step-06": {
+    "original": "/photos/falcon-2-pro/device-operation/step-06.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/falcon-2-pro/device-operation/step-06-960w.webp",
+    "webpSrcset": "/photos-optimized/falcon-2-pro/device-operation/step-06-640w.webp 640w, /photos-optimized/falcon-2-pro/device-operation/step-06-960w.webp 960w, /photos-optimized/falcon-2-pro/device-operation/step-06-1200w.webp 1200w"
+  },
+  "/photos/falcon-2-pro/lightburn/step-01.jpg": {
+    "original": "/photos/falcon-2-pro/lightburn/step-01.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/falcon-2-pro/lightburn/step-01-960w.webp",
+    "webpSrcset": "/photos-optimized/falcon-2-pro/lightburn/step-01-640w.webp 640w, /photos-optimized/falcon-2-pro/lightburn/step-01-960w.webp 960w, /photos-optimized/falcon-2-pro/lightburn/step-01-1200w.webp 1200w"
+  },
+  "falcon-2-pro/lightburn/step-01": {
+    "original": "/photos/falcon-2-pro/lightburn/step-01.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/falcon-2-pro/lightburn/step-01-960w.webp",
+    "webpSrcset": "/photos-optimized/falcon-2-pro/lightburn/step-01-640w.webp 640w, /photos-optimized/falcon-2-pro/lightburn/step-01-960w.webp 960w, /photos-optimized/falcon-2-pro/lightburn/step-01-1200w.webp 1200w"
+  },
+  "/photos/falcon-2-pro/lightburn/step-02.jpg": {
+    "original": "/photos/falcon-2-pro/lightburn/step-02.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/falcon-2-pro/lightburn/step-02-960w.webp",
+    "webpSrcset": "/photos-optimized/falcon-2-pro/lightburn/step-02-640w.webp 640w, /photos-optimized/falcon-2-pro/lightburn/step-02-960w.webp 960w, /photos-optimized/falcon-2-pro/lightburn/step-02-1200w.webp 1200w"
+  },
+  "falcon-2-pro/lightburn/step-02": {
+    "original": "/photos/falcon-2-pro/lightburn/step-02.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/falcon-2-pro/lightburn/step-02-960w.webp",
+    "webpSrcset": "/photos-optimized/falcon-2-pro/lightburn/step-02-640w.webp 640w, /photos-optimized/falcon-2-pro/lightburn/step-02-960w.webp 960w, /photos-optimized/falcon-2-pro/lightburn/step-02-1200w.webp 1200w"
+  },
+  "/photos/falcon-2-pro/lightburn/step-04.jpg": {
+    "original": "/photos/falcon-2-pro/lightburn/step-04.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/falcon-2-pro/lightburn/step-04-960w.webp",
+    "webpSrcset": "/photos-optimized/falcon-2-pro/lightburn/step-04-640w.webp 640w, /photos-optimized/falcon-2-pro/lightburn/step-04-960w.webp 960w, /photos-optimized/falcon-2-pro/lightburn/step-04-1200w.webp 1200w"
+  },
+  "falcon-2-pro/lightburn/step-04": {
+    "original": "/photos/falcon-2-pro/lightburn/step-04.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/falcon-2-pro/lightburn/step-04-960w.webp",
+    "webpSrcset": "/photos-optimized/falcon-2-pro/lightburn/step-04-640w.webp 640w, /photos-optimized/falcon-2-pro/lightburn/step-04-960w.webp 960w, /photos-optimized/falcon-2-pro/lightburn/step-04-1200w.webp 1200w"
+  },
+  "/photos/falcon-2-pro/lightburn/step-05.jpg": {
+    "original": "/photos/falcon-2-pro/lightburn/step-05.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/falcon-2-pro/lightburn/step-05-960w.webp",
+    "webpSrcset": "/photos-optimized/falcon-2-pro/lightburn/step-05-640w.webp 640w, /photos-optimized/falcon-2-pro/lightburn/step-05-960w.webp 960w, /photos-optimized/falcon-2-pro/lightburn/step-05-1200w.webp 1200w"
+  },
+  "falcon-2-pro/lightburn/step-05": {
+    "original": "/photos/falcon-2-pro/lightburn/step-05.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/falcon-2-pro/lightburn/step-05-960w.webp",
+    "webpSrcset": "/photos-optimized/falcon-2-pro/lightburn/step-05-640w.webp 640w, /photos-optimized/falcon-2-pro/lightburn/step-05-960w.webp 960w, /photos-optimized/falcon-2-pro/lightburn/step-05-1200w.webp 1200w"
+  },
+  "/photos/falcon-2-pro/lightburn/step-06.jpg": {
+    "original": "/photos/falcon-2-pro/lightburn/step-06.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/falcon-2-pro/lightburn/step-06-960w.webp",
+    "webpSrcset": "/photos-optimized/falcon-2-pro/lightburn/step-06-640w.webp 640w, /photos-optimized/falcon-2-pro/lightburn/step-06-960w.webp 960w, /photos-optimized/falcon-2-pro/lightburn/step-06-1200w.webp 1200w"
+  },
+  "falcon-2-pro/lightburn/step-06": {
+    "original": "/photos/falcon-2-pro/lightburn/step-06.jpg",
+    "width": 1200,
+    "height": 900,
+    "defaultWebp": "/photos-optimized/falcon-2-pro/lightburn/step-06-960w.webp",
+    "webpSrcset": "/photos-optimized/falcon-2-pro/lightburn/step-06-640w.webp 640w, /photos-optimized/falcon-2-pro/lightburn/step-06-960w.webp 960w, /photos-optimized/falcon-2-pro/lightburn/step-06-1200w.webp 1200w"
   }
 }

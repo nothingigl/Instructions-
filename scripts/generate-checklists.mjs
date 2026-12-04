@@ -33,6 +33,11 @@ function parseFrontmatter(content) {
 }
 
 async function main() {
+  for (const device of Object.keys(DEVICE_LABELS)) {
+    const oldDir = path.join(CHECKLISTS_DIR, device);
+    await fs.rm(oldDir, { recursive: true, force: true });
+  }
+
   const guideFiles = await walkMarkdown(GUIDES_DIR);
   const summaryByDevice = {
     'bambu-lab': [],
@@ -73,10 +78,27 @@ async function main() {
       '',
     ];
 
-    data.steps.forEach((step, idx) => {
+    for (let idx = 0; idx < data.steps.length; idx++) {
+      const step = data.steps[idx];
       const stepNum = String(idx + 1).padStart(2, '0');
-      const fileName = path.basename(step.photo || `step-${stepNum}.jpg`);
-      lines.push(`- [ ] **Кадр ${idx + 1} — \`${fileName}\`** (*${step.title}*)`);
+      const photoRel = (step.photo || `/photos/${device}/${slug}/step-${stepNum}.jpg`).replace(/^\//, '');
+      const fileName = path.basename(photoRel);
+      const diskPath = path.join(ROOT, 'public', photoRel);
+      let hasPhoto = false;
+      try {
+        await fs.access(diskPath);
+        hasPhoto = true;
+      } catch {
+        hasPhoto = false;
+      }
+      const mark = hasPhoto ? 'x' : ' ';
+      const variantLabel = step.variant
+        ? (Array.isArray(data.variants)
+            ? (data.variants.find((v) => v.id === step.variant)?.label || step.variant)
+            : step.variant)
+        : '';
+      const variantSuffix = variantLabel ? ` (${variantLabel})` : '';
+      lines.push(`- [${mark}] **Кадр ${idx + 1} — \`${fileName}\`** (*${step.title}*${variantSuffix})`);
       lines.push(`  - **Что снять:** ${step.photoPrompt}`);
       lines.push(`  - **Текст шага:** ${step.text}`);
       if (Array.isArray(step.annotations) && step.annotations.length > 0) {
@@ -86,7 +108,7 @@ async function main() {
         lines.push(`  - **SVG-аннотации на этом кадре:** ${annSummary} — оставьте немного свободного поля вокруг объекта.`);
       }
       lines.push('');
-    });
+    }
 
     lines.push('---');
     lines.push('');

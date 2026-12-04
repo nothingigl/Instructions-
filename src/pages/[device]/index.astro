@@ -15,6 +15,7 @@ const device = DEVICES[deviceSlug];
 
 const allGuides = sortGuides(await getCollection('guides'));
 const guides = allGuides.filter((g) => g.data.device === deviceSlug);
+const hasMultipleLevels = new Set(guides.map((g) => g.data.level)).size > 1;
 ---
 
 <BaseLayout
@@ -37,17 +38,19 @@ const guides = allGuides.filter((g) => g.data.device === deviceSlug);
       <p class="page-subtitle" style="margin-bottom: 0;">{device.description}</p>
     </header>
 
-    <div class="filter-bar" role="group" aria-label="Фильтр по уровню сложности">
-      <button type="button" class="filter-chip is-active" data-level-filter="all">
-        Все ({guides.length})
-      </button>
-      <button type="button" class="filter-chip" data-level-filter="Новичок">
-        Новичок ({guides.filter((g) => g.data.level === 'Новичок').length})
-      </button>
-      <button type="button" class="filter-chip" data-level-filter="Средний">
-        Средний ({guides.filter((g) => g.data.level === 'Средний').length})
-      </button>
-    </div>
+    {hasMultipleLevels && (
+      <div class="filter-bar" role="group" aria-label="Фильтр по уровню сложности">
+        <button type="button" class="filter-chip is-active" data-level-filter="all">
+          Все ({guides.length})
+        </button>
+        <button type="button" class="filter-chip" data-level-filter="Новичок">
+          Новичок ({guides.filter((g) => g.data.level === 'Новичок').length})
+        </button>
+        <button type="button" class="filter-chip" data-level-filter="Средний">
+          Средний ({guides.filter((g) => g.data.level === 'Средний').length})
+        </button>
+      </div>
+    )}
 
     <div class="guide-grid" id="device-guide-list">
       {guides.map((guide) => (

@@ -4,15 +4,11 @@
 
 ## Bambu Lab (3D-принтеры)
 
-- [Первая печать](./bambu-lab/first-print.md) — 8 кадров → `public/photos/bambu-lab/first-print/`
-- [Замена филамента](./bambu-lab/filament-change.md) — 16 кадров → `public/photos/bambu-lab/filament-change/`
-- [Калибровка принтера](./bambu-lab/calibration.md) — 7 кадров → `public/photos/bambu-lab/calibration/`
-- [Чистка сопла](./bambu-lab/nozzle-cleaning.md) — 7 кадров → `public/photos/bambu-lab/nozzle-cleaning/`
+- [Установка филамента](./bambu-lab/filament-setup.md) — 13 кадров → `public/photos/bambu-lab/filament-setup/`
+- [Работа в Bambu Studio](./bambu-lab/bambu-studio.md) — 8 кадров → `public/photos/bambu-lab/bambu-studio/`
+- [Запуск своего проекта](./bambu-lab/run-project.md) — 10 кадров → `public/photos/bambu-lab/run-project/`
 
 ## Falcon 2 Pro (Лазерный станок)
 
-- [Сборка и подключение](./falcon-2-pro/assembly-and-setup.md) — 8 кадров → `public/photos/falcon-2-pro/assembly-and-setup/`
-- [Фокусировка лазера](./falcon-2-pro/focusing.md) — 5 кадров → `public/photos/falcon-2-pro/focusing/`
-- [Тест материала](./falcon-2-pro/material-test.md) — 6 кадров → `public/photos/falcon-2-pro/material-test/`
-- [Первая гравировка](./falcon-2-pro/first-engraving.md) — 7 кадров → `public/photos/falcon-2-pro/first-engraving/`
-- [Смена лазерного модуля](./falcon-2-pro/module-replacement.md) — 6 кадров → `public/photos/falcon-2-pro/module-replacement/`
+- [Работа в приложении LightBurn](./falcon-2-pro/lightburn.md) — 7 кадров → `public/photos/falcon-2-pro/lightburn/`
+- [Работа с устройством Falcon 2 Pro](./falcon-2-pro/device-operation.md) — 7 кадров → `public/photos/falcon-2-pro/device-operation/`

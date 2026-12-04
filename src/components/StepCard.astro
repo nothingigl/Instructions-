@@ -11,7 +11,6 @@ interface Props {
   photo: string;
   photoPrompt: string;
   variant?: string;
-  models?: string[];
   annotations?: StepAnnotation[];
   isCurrent?: boolean;
 }
@@ -24,7 +23,6 @@ const {
   photo,
   photoPrompt,
   variant,
-  models,
   annotations = [],
   isCurrent = false,
 } = Astro.props;
@@ -39,7 +37,6 @@ const stepId = `step-${stepNumber}`;
   data-step-index={stepNumber - 1}
   data-step-title={title}
   data-step-variant={variant ?? ''}
-  data-step-models={models ? models.join(',') : ''}
   data-has-photo={optimized ? 'true' : 'false'}
   data-thumb-src={optimized ? optimized.defaultWebp : ''}
 >

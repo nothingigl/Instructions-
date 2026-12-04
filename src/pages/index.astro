@@ -40,7 +40,9 @@ const searchItems: SearchItem[] = allGuides.map((guide) => {
   };
 });
 
-const starterGuides = allGuides.filter((g) => g.data.level === 'Новичок').slice(0, 4);
+const starterGuides = DEVICE_LIST.flatMap((d) =>
+  allGuides.filter((g) => g.data.device === d.slug)
+);
 
 function pluralGuides(n: number): string {
   const mod10 = n % 10;
@@ -75,7 +77,7 @@ function pluralGuides(n: number): string {
     </section>
 
     <section aria-labelledby="quick-start-heading">
-      <h2 id="quick-start-heading" class="section-heading">С чего начать</h2>
+      <h2 id="quick-start-heading" class="section-heading">Все инструкции</h2>
       <div class="guide-grid">
         {starterGuides.map((guide) => {
           const device = DEVICES[guide.data.device];

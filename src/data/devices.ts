@@ -17,7 +17,7 @@ export const DEVICES: Record<DeviceSlug, DeviceInfo> = {
     subtitle: '3D-принтеры',
     shortLabel: '3D-печать',
     description:
-      'Bambu Studio, подготовка и запуск печати, замена филамента, калибровка и обслуживание хотэнда.',
+      'Установка филамента, работа в Bambu Studio и запуск своего проекта через ноутбук или флешку.',
     software: 'Bambu Studio',
     accentClass: 'accent-bambu',
   },
@@ -27,8 +27,8 @@ export const DEVICES: Record<DeviceSlug, DeviceInfo> = {
     subtitle: 'Лазерный станок',
     shortLabel: 'Лазер',
     description:
-      'LightBurn и Creality Falcon Design Space, фокусировка, тест материалов, гравировка, резка и смена модуля.',
-    software: 'LightBurn / Falcon Design Space',
+      'Работа в LightBurn с подключённым ПК, настройка и тест материала, фокусировка и запуск гравировки или резки.',
+    software: 'LightBurn',
     accentClass: 'accent-falcon',
   },
 };

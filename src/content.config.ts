@@ -42,7 +42,6 @@ const stepSchema = z.object({
   photo: z.string(),
   photoPrompt: z.string(),
   variant: z.string().optional(),
-  models: z.array(z.string()).optional(),
   annotations: z.array(annotationSchema).optional().default([]),
 });
 
@@ -57,7 +56,7 @@ const guides = defineCollection({
     order: z.number().default(10),
     summary: z.string(),
     tags: z.array(z.string()).default([]),
-    models: z.array(z.string()).optional(),
+    variantLabel: z.string().optional(),
     variants: z
       .array(
         z.object({

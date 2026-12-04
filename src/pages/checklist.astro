@@ -21,7 +21,9 @@ const grouped = DEVICE_LIST.map((device) => {
         fileName: step.photo.split('/').pop() || `step-${String(idx + 1).padStart(2, '0')}.jpg`,
         hasPhoto: resolvePhoto(step.photo) !== null,
         variant: step.variant,
-        models: step.models,
+        variantLabel: step.variant
+          ? (guide.data.variants?.find((v) => v.id === step.variant)?.label ?? step.variant)
+          : '',
       }));
       return {
         title: guide.data.title,
@@ -122,7 +124,7 @@ const totalFrames = grouped.reduce(
                       </div>
                       <p class="checklist-item__prompt">
                         Нужно снять: {step.photoPrompt}
-                        {step.variant ? ` (${step.variant === 'external' ? 'Внешняя катушка' : 'AMS'}${step.models?.length ? ', ' + step.models.join('/') : ''})` : ''}
+                        {step.variantLabel ? ` (${step.variantLabel})` : ''}
                       </p>
                     </div>
                   </label>
@@ -138,7 +140,7 @@ const totalFrames = grouped.reduce(
 
 <script is:inline>
   (function () {
-    var STORAGE_KEY = 'workshop-checklist-v1';
+    var STORAGE_KEY = 'workshop-checklist-v2';
     var checkboxes = Array.prototype.slice.call(document.querySelectorAll('[data-cl-checkbox]'));
     var items = Array.prototype.slice.call(document.querySelectorAll('[data-cl-item]'));
     var guideBlocks = Array.prototype.slice.call(document.querySelectorAll('[data-cl-guide]'));
