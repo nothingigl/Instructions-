@@ -47,10 +47,10 @@ steps:
     photoPrompt: Скриншот левой панели Bambu Studio с выбранным принтером, соплом и PLA
     annotations:
       - type: box
-        x: 4
-        y: 12
-        w: 28
-        h: 34
+        x: 1
+        y: 14
+        w: 23
+        h: 25
         label: Принтер и филамент
         color: warning
   - title: Нарежьте модель (Slice plate)
@@ -59,10 +59,10 @@ steps:
     photoPrompt: Скриншот Bambu Studio после нарезки с кнопкой Slice plate и временем печати
     annotations:
       - type: box
-        x: 76
+        x: 73
         y: 6
-        w: 20
-        h: 10
+        w: 9
+        h: 5.5
         label: Slice plate
         color: accent
   - title: Отправьте задание на печать
