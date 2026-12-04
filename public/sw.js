@@ -1,10 +1,9 @@
-const CACHE_NAME = 'workshop-guides-v5';
+const CACHE_NAME = 'workshop-guides-v6';
 
 const CORE_ASSETS = [
   '/',
   '/bambu-lab/',
   '/falcon-2-pro/',
-  '/checklist/',
   '/search-index.json',
   '/manifest.webmanifest',
   '/icons/icon.svg',

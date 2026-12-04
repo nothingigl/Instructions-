@@ -2,7 +2,6 @@
 const pathname = Astro.url.pathname;
 const isBambu = pathname.startsWith('/bambu-lab');
 const isFalcon = pathname.startsWith('/falcon-2-pro');
-const isChecklist = pathname.startsWith('/checklist');
 ---
 
 <header class="site-header">
@@ -15,9 +14,6 @@ const isChecklist = pathname.startsWith('/checklist');
       </a>
       <a href="/falcon-2-pro/" class="header-link desktop-only" aria-current={isFalcon ? 'page' : undefined}>
         Falcon 2 Pro
-      </a>
-      <a href="/checklist/" class="header-link" aria-current={isChecklist ? 'page' : undefined}>
-        Что снять
       </a>
       <button
         type="button"
