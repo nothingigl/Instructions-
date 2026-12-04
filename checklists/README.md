@@ -4,7 +4,7 @@
 
 ## Bambu Lab (3D-принтеры)
 
-- [Установка филамента](./bambu-lab/filament-setup.md) — 13 кадров → `public/photos/bambu-lab/filament-setup/`
+- [Установка филамента](./bambu-lab/filament-setup.md) — 11 кадров → `public/photos/bambu-lab/filament-setup/`
 - [Работа в Bambu Studio](./bambu-lab/bambu-studio.md) — 8 кадров → `public/photos/bambu-lab/bambu-studio/`
 - [Запуск своего проекта](./bambu-lab/run-project.md) — 10 кадров → `public/photos/bambu-lab/run-project/`
 
