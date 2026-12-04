@@ -37,14 +37,6 @@ steps:
     text: "В окне «Cuts / Layers» выберите режим «Fill» (заливка для гравировки) или «Line» (контур для резки) и задайте скорость и мощность. В панели «Laser» установите «Start From: Absolute Coords», чтобы позиция на экране точно совпадала со столом."
     photo: /photos/falcon-2-pro/lightburn/step-03.jpg
     photoPrompt: Панель Cuts / Layers с настроенным режимом Fill/Line, скоростью, мощностью и режимом Absolute Coords
-    annotations:
-      - type: box
-        x: 64
-        y: 16
-        w: 32
-        h: 28
-        label: Режим слоя и параметры
-        color: accent
   - title: Откройте генератор теста материала (Laser Tools → Material Test)
     text: Если вы впервые работаете с новым материалом, подберите точные параметры сеткой тестов — откройте в верхнем меню LightBurn «Laser Tools → Material Test».
     photo: /photos/falcon-2-pro/lightburn/step-04.jpg
