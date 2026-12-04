@@ -14,6 +14,10 @@ tags:
   - резка
   - вытяжка
   - поддон
+video:
+  url: https://www.youtube.com/watch?v=Bp2wmLbquvE
+  label: Работа на Creality Falcon 2 Pro 40W
+  duration: "~8 мин"
 requirements:
   tools:
     - Компьютер с LightBurn, подключённый к станку по USB

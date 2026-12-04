@@ -12,6 +12,10 @@ tags:
   - слайсер
   - Slice
   - 3D-модель
+video:
+  url: https://www.youtube.com/watch?v=nIVqTIH4GKg
+  label: Разбор интерфейса и настроек Bambu Studio
+  duration: "~13 мин"
 requirements:
   tools:
     - Компьютер или ноутбук с установленной программой Bambu Studio

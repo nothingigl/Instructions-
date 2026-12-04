@@ -691,6 +691,108 @@ button {
   font-weight: 500;
 }
 
+/* YouTube Video Button */
+.video-link-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  border-left: 3px solid #ff0033;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.video-link-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  border-left-color: #ff0033;
+  transform: translateY(-1px);
+}
+
+.video-link-btn:active {
+  transform: translateY(0);
+}
+
+.video-link-btn__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-link-btn__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.video-link-btn__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.video-link-btn__sub {
+  font-size: 0.83rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.video-link-btn__meta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.video-link-btn__duration {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.video-link-btn__arrow {
+  color: var(--text-muted);
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+.video-link-btn:hover .video-link-btn__arrow {
+  color: var(--text);
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 480px) {
+  .video-link-btn {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .video-link-btn__title {
+    font-size: 0.9rem;
+  }
+
+  .video-link-btn__sub {
+    font-size: 0.8rem;
+  }
+}
+
 /* Model & Variant Selectors */
 .guide-selectors {
   display: flex;
@@ -1393,6 +1495,7 @@ button {
   .site-header,
   .site-footer,
   .breadcrumbs,
+  .video-link-btn,
   .steps-progress-sticky,
   .step-thumbs-wrap,
   .step-nav-bar,

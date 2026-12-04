@@ -56,6 +56,13 @@ const guides = defineCollection({
     order: z.number().default(10),
     summary: z.string(),
     tags: z.array(z.string()).default([]),
+    video: z
+      .object({
+        url: z.string().url(),
+        label: z.string(),
+        duration: z.string(),
+      })
+      .optional(),
     variantLabel: z.string().optional(),
     variants: z
       .array(

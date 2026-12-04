@@ -14,6 +14,10 @@ tags:
   - тест материала
   - Preview
   - Frame
+video:
+  url: https://www.youtube.com/watch?v=0ihGSqJxI30
+  label: Знакомство с LightBurn для новичков
+  duration: "~9 мин"
 requirements:
   tools:
     - Компьютер с установленной программой LightBurn

@@ -13,6 +13,10 @@ tags:
   - Unload
   - Load
   - RFID
+video:
+  url: https://www.youtube.com/watch?v=XZ0IbWAPYe0
+  label: Установка филамента
+  duration: "~2 мин"
 variantLabel: Способ подачи
 variants:
   - id: ams

@@ -14,6 +14,10 @@ tags:
   - SD-карта
   - Print
   - Export Sliced File
+video:
+  url: https://www.youtube.com/watch?v=kNVn9dn0fYg
+  label: Запуск первой печати с AMS и без AMS
+  duration: "~7 мин"
 variantLabel: Способ запуска
 variants:
   - id: laptop
